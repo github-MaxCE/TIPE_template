@@ -11,7 +11,7 @@ Un espace de travail pour mener son TIPE en CPGE, avec une interface locale et d
 | `.claude/methodologie_tipe.md` | guide du TIPE |
 | `.claude/rules/` | schémas JSON, repères MCOT/DOT et présentation |
 | `.claude/skills/` | procédures (compiler, expérience, contrôle MCOT, source) et programmes de maths et physique-chimie |
-| `tex/` | MCOT, DOT et squelette Beamer de la présentation |
+| `tex/` | MCOT et DOT ; la présentation y est créée par l'agent à votre demande |
 | `experiences/`, `notes/`, `figures/`, `code/` | vos travaux |
 
 ## Démarrer
