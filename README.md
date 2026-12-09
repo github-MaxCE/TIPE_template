@@ -21,6 +21,19 @@ Un espace de travail pour mener son TIPE en CPGE, avec une interface locale et d
 4. Pour compiler la présentation : une distribution LaTeX avec `latexmk`, depuis la racine : `latexmk -pdf tex/presentation.tex`.
 5. Avec un agent : lancez Claude Code, Gemini CLI ou un autre agent à la racine. Pour un agent qui ne lit pas `AGENTS.md`, indiquez-lui ce fichier.
 
+## Vous avez déjà un dossier TIPE ?
+Ouvrez votre agent dans ce dossier et collez-lui le texte suivant. Votre dossier devient un clone local de ce dépôt, que vous pouvez mettre à jour avec `git pull`. Rien n'est envoyé en ligne.
+
+```text
+Turn my TIPE folder (this one) into a local clone of https://github.com/github-MaxCE/TIPE_template, so I can pull updates directly into it. Nothing is ever pushed.
+
+1. Back up the folder, then explore it. Don't assume any file exists. Show me your plan and wait for my approval.
+2. Set up git here on top of origin/main without overwriting my files (e.g. git init -b main, add the remote, fetch, git reset origin/main), then restore the template files I don't have. Disable pushing: git remote set-url --push origin DISABLED.
+3. Fit my content into the template's structure. Update CLAUDE.md and any other file as needed, keeping my own instructions and content. Put long topic details in notes/.
+4. Commit locally, and check nothing is missing compared with the backup.
+5. Add to CLAUDE.md: "To update: commit my changes, then git pull. On conflicts, keep my content and take the template's tool changes. Never push."
+```
+
 ## Changer d'année
 **Thème, année, dates et idées de sujets** : `.claude/THEME.md` seulement. L'interface lit son en-tête à l'ouverture du dossier.
 
