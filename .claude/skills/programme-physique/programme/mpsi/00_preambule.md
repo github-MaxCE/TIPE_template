@@ -1,0 +1,16 @@
+> Source : programme MPSI de physique-chimie (annexe 2, 2021), pdf `programme-mpsi_physique-chimie.pdf`, pp. 2–5 et 11–12. Résumé fidèle.
+
+### Préambule (MPSI, 1re année)
+
+**Objectifs** : socle de connaissances et capacités préparant à la 2e année et au cursus ingénieur/recherche/enseignement ; renforcer les compétences de la démarche scientifique ; l'expérience est au cœur de l'enseignement ; capacités numériques (simulation, effets non linéaires) ; modélisation (allers-retours monde/modèle) ; résolution de problèmes (sans démarche fournie).
+
+**Organisation** : deux parties — « Formation expérimentale » (mesures et incertitudes, capacités expérimentales, prévention du risque) et « Contenus thématiques » en 4 thèmes (ondes et signaux ; mouvements et interactions ; l'énergie : conversions et transferts ; constitution et transformations de la matière), tableau « Notions et contenus | Capacités exigibles ». Les items **en gras** se prêtent à une approche expérimentale (TP, autonomie) ; les problématiques en gras servent de support à la formation expérimentale. Au S1, les grandeurs sont essentiellement scalaires, fonctions du temps et éventuellement d'une variable d'espace. Trois annexes : matériel, outils mathématiques, outils numériques. Le programme n'impose pas de progression.
+
+**Compétences de la démarche scientifique** : S'approprier ; Analyser/Raisonner ; Réaliser ; Valider ; Communiquer (capacités associées : extraire l'information, schématiser, formuler hypothèses, évaluer des ordres de grandeur, analyse dimensionnelle, incertitudes, confronter modèle/expérience, présenter à l'écrit et à l'oral). Valables aussi pour le TIPE.
+
+**Repères** : mise en activité, mise en contexte, cohérence avec maths/informatique/SI. Compétences transversales préprofessionnelles (champs professionnels, parcours).
+
+**Organisation en semestres**
+
+- *Semestre 1* — Thème 1 Ondes et signaux (1) : 1.1 formation des images ; 1.2 signaux électriques dans l'ARQS ; 1.3 circuit linéaire du premier ordre ; 1.4 oscillateurs libres et forcés ; 1.5 filtrage linéaire ; 1.6 propagation d'un signal. Thème 2 Mouvements et interactions (1) : 2.1 description et paramétrage du mouvement d'un point ; 2.2 lois de Newton ; 2.3 approche énergétique du point matériel ; 2.4 particules chargées dans des champs E et B uniformes stationnaires. Thème 4 Constitution et transformations de la matière (1) : 4.1 transformations de la matière (4.1.1 système et état final ; 4.1.2 évolution temporelle) ; 4.2 structure des entités et propriétés physiques (4.2.1 structure ; 4.2.2 relations structure–propriétés).
+- *Semestre 2* — Thème 2 (2) : 2.5 moment cinétique ; 2.6 champ de force centrale conservatif ; 2.7 mouvement d'un solide. Thème 3 L'énergie : 3.1 descriptions micro/macroscopique à l'équilibre ; 3.2 énergie échangée ; 3.3 premier principe, bilans d'énergie ; 3.4 deuxième principe, bilans d'entropie ; 3.5 machines thermiques. Thème 1 (2) : 1.7 induction et forces de Laplace (champ magnétique ; actions ; lois de l'induction ; circuit fixe dans B(t) ; circuit mobile dans B stationnaire) ; 1.8 introduction à la physique quantique. Thème 4 (2) : 4.3 structure et propriétés des solides ; 4.4 transformations chimiques en solution aqueuse (4.4.1 acide-base et précipitation ; 4.4.2 oxydo-réduction).

@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "positionnement": [],
+  "keywords": { "fr": ["", "", "", "", ""], "en": ["", "", "", "", ""] },
+  "preliminarySources": [],
+  "sources": [],
+  "groupe": { "actif": false, "membres": [], "objectifsAutres": "" },
+  "texts": { "bibliographie": "", "problematique": "", "objectifs": "" },
+  "mcotStatus": { "wordCounts": { "bibliographie": 0, "problematique": 0, "objectifs": 0 }, "lastExport": null },
+  "updatedAt": null
+}

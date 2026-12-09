@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIPE · Workspace</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="app/css/app.css">
+</head>
+<body>
+
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol>
+  <symbol id="i-zip" viewBox="0 0 24 24"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></symbol>
+</svg>
+
+<!-- ============================================================ HEADER -->
+<header class="topbar">
+  <div class="ws-status">
+    <svg class="ico"><use href="#i-folder"/></svg>
+    <span class="ws-name" id="wsName">Aucun workspace</span>
+    <span class="dirty-dot" id="dirtyDot" title="État de sauvegarde"></span>
+    <button class="btn sm primary" id="btnOpen">Ouvrir</button>
+    <button class="btn sm" id="btnReopen" hidden title="Rouvrir le dernier dossier">Rouvrir</button>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="sujet" class="active">Sujet</button>
+    <button data-tab="mcot">MCOT / DOT</button>
+    <button data-tab="exp">Expériences</button>
+    <button data-tab="viewer">Viewer</button>
+    <button data-tab="calendrier">Calendrier</button>
+  </nav>
+  <div class="row" style="gap:8px">
+    <button class="readiness warn" id="readinessPill" title="Rapport de conformité SCEI">0/13 Incomplet</button>
+    <button class="btn sm" id="btnSave" title="Enregistrer tout (Ctrl+S)"><svg class="ico"><use href="#i-save"/></svg>Enregistrer</button>
+    <button class="btn sm" id="btnZip" title="Exporter le workspace en ZIP"><svg class="ico"><use href="#i-zip"/></svg>ZIP</button>
+    <button class="btn sm ghost" id="btnHelp" title="Guide de démarrage rapide" style="font-weight:700">?</button>
+  </div>
+</header>
+
+<div class="banner" id="capBanner" hidden></div>
+
+<main>
+
+<!-- ============================================================ TAB 1 : SUJET -->
+<section class="tab" data-tab="sujet">
+  <div class="theme-banner">
+    <span class="lock">🔒</span>
+    <div>
+      <div class="small muted">Thème officiel TIPE <span data-theme="annee">—</span> · <span data-theme="bo">—</span> · Filière <span data-theme="filiere">MP</span></div>
+      <strong>« <span data-theme="theme">ouvrez votre workspace</span> »</strong>
+    </div>
+    <span class="badge accent" style="margin-left:auto">Verrouillé</span>
+  </div>
+  <div class="cols" style="grid-template-columns: 1.1fr 1fr">
+    <div class="scroll">
+      <div class="card">
+        <div class="card-title"><h2>Atelier du sujet</h2></div>
+        <div class="field">
+          <label>Titre du TIPE <span class="faint" id="titleCount">0 car.</span></label>
+          <input id="inTitle" placeholder="Ex. Optimisation du rendement d'un système de conversion d'énergie" maxlength="200">
+        </div>
+        <div class="field">
+          <label>Candidat</label>
+          <input id="inStudent" placeholder="Nom Prénom">
+        </div>
+        <div class="field">
+          <label>Problématique (zone de rédaction, max 50 mots — enregistrée dans <code>tex/mcot.json</code>)</label>
+          <textarea id="taProb1" rows="4" placeholder="Comment … permet-il de … tout en … ?"></textarea>
+          <div class="counter" id="cntProb1"><span class="num">0 / 50 mots</span><div class="bar"><i></i></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><h2>Matrice de mots-clés bilingue</h2>
+        </div>
+        <div class="kw-grid" id="kwGrid">
+          <div></div><div class="head">Français</div><div class="head">English</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll">
+      <div class="card">
+        <div class="card-title"><h2>Positionnement thématique</h2><span class="badge" id="domCount">0 / 3</span></div>
+        <p class="small muted">1 à 3 thèmes SCEI <code>DISCIPLINE (Sous-domaine)</code>, par ordre décroissant d'importance. Le thème 1 est obligatoire et doit être le plus représentatif.</p>
+        <div id="posRows"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><h2>Sources préliminaires</h2>
+          <button class="btn sm" id="btnAddPrelim"><svg class="ico"><use href="#i-plus"/></svg>Ajouter</button>
+        </div>
+        <p class="small muted">Dépôt rapide de DOI, liens et ouvrages avant intégration dans la bibliographie commentée.</p>
+        <table class="grid" id="prelimTable">
+          <thead><tr><th style="width:110px">Type</th><th>Référence / DOI / URL</th><th>Note</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="empty" id="prelimEmpty">Aucune source préliminaire.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ TAB 2 : MCOT / DOT -->
+<section class="tab" data-tab="mcot" hidden>
+  <div class="row between" style="margin-bottom:12px; flex:none">
+    <div class="seg" id="mcotSeg">
+      <button data-view="mcot" class="active">MCOT (5 rubriques)</button>
+      <button data-view="dot">DOT (faits marquants + planning)</button>
+    </div>
+    <div class="row">
+      <button class="btn sm" id="btnExportMcot"><svg class="ico"><use href="#i-doc"/></svg>Exporter mcot.tex</button>
+      <button class="btn sm" id="btnExportDot"><svg class="ico"><use href="#i-doc"/></svg>Exporter dot.tex</button>
+    </div>
+  </div>
+
+  <!-- MCOT view -->
+  <div id="viewMcot" class="cols" style="grid-template-columns: 230px 1fr">
+    <div class="panel">
+      <div class="panel-head"><h3>Rubriques</h3></div>
+      <div class="panel-body" style="padding:8px">
+        <ul class="stepper" id="stepper">
+          <li data-step="1"><span class="num">1</span>Identification</li>
+          <li data-step="2"><span class="num">2</span>Positionnement</li>
+          <li data-step="3"><span class="num">3</span>Bibliographie</li>
+          <li data-step="4"><span class="num">4</span>Problématique</li>
+          <li data-step="5"><span class="num">5</span>Objectifs</li>
+          <li data-step="6"><span class="num">6</span>Références</li>
+        </ul>
+        <div class="val-box" id="mcotValBox"></div>
+      </div>
+      <div class="panel-foot small muted">Données : <code>tex/mcot.json</code> et <code>tex/dot.json</code>. Rouge = règle SCEI (bloque l'export) ; orange = écart à la pratique observée (corpus).</div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3 id="stepTitle">Identification</h3>
+        <div class="row" id="stepActions">
+        </div>
+      </div>
+      <div class="panel-body">
+        <!-- Step 1 -->
+        <div data-step="1" class="step-panel">
+          <div class="field"><label>Titre du TIPE</label><input id="inTitle2" placeholder="Titre"></div>
+          <div class="field"><label>Candidat</label><input id="inStudent2" placeholder="Nom Prénom"></div>
+          <div class="field"><label>Thème</label><input data-theme="theme" value="—" disabled></div>
+          <div class="hint">Le titre doit annoncer un objet d'étude et une intention d'optimisation mesurable. Évitez les titres purement descriptifs.</div>
+          <div class="field" style="margin-top:14px"><label><input type="checkbox" id="grpActif" style="width:auto; margin-right:6px">TIPE de groupe</label></div>
+          <div id="grpFields" hidden>
+            <div class="field"><label>Numéros de candidat des autres membres (séparés par des virgules)</label><input id="grpMembres" placeholder="12345, 67890"></div>
+            <div class="field"><label>Objectifs des autres membres (propres à chacun, pour information)</label><textarea id="grpObjAutres" rows="3"></textarea></div>
+            <div class="hint">En groupe : bibliographie et problématique peuvent être communes, les objectifs doivent être différents.</div>
+          </div>
+        </div>
+        <!-- Step 2 -->
+        <div data-step="2" class="step-panel" hidden>
+          <h4>Domaines</h4><div class="chips" id="domRecap" style="margin:6px 0 14px"></div>
+          <h4>Mots-clés</h4>
+          <table class="grid" id="kwRecap" style="margin-top:6px"><thead><tr><th>#</th><th>FR</th><th>EN</th></tr></thead><tbody></tbody></table>
+          <div style="margin-top:12px"><button class="btn sm" data-goto="sujet">Modifier dans l'onglet Sujet</button></div>
+        </div>
+        <!-- Step 3 -->
+        <div data-step="3" class="step-panel" hidden>
+          <div class="hint">Texte continu d'état de l'art (pas une liste) qui situe le sujet dans la littérature et conduit à la problématique. Maximum 650 mots. Renvois numérotés <code>[n]</code> vers la liste des références, numérotés dans l'ordre d'apparition. Corpus : ~440 mots en 4–10 paragraphes, un appel dès le 1er paragraphe.</div>
+          <div class="row" style="margin-bottom:8px"><button class="btn sm" id="btnRenumber" title="Réordonne les références selon l'ordre du premier appel [n] et réécrit les renvois">Renuméroter les références selon les appels</button></div>
+          <textarea id="taBiblio" rows="18" placeholder="Rédigez la bibliographie commentée…"></textarea>
+          <div class="counter" id="cntBiblio"><span class="num">0 / 650 mots</span><div class="bar"><i></i></div></div>
+        </div>
+        <!-- Step 4 -->
+        <div data-step="4" class="step-panel" hidden>
+          <div class="hint">Un questionnement scientifique précis (phénomène, propriété à mesurer, établir, démontrer), justifié par la bibliographie. Maximum 50 mots. Corpus : une phrase interrogative de ~28 mots.</div>
+          <textarea id="taProb2" rows="6" placeholder="Problématique retenue…"></textarea>
+          <div class="counter" id="cntProb2"><span class="num">0 / 50 mots</span><div class="bar"><i></i></div></div>
+        </div>
+        <!-- Step 5 -->
+        <div data-step="5" class="step-panel" hidden>
+          <div class="hint">Réponse concise à la problématique : ce qui sera modélisé, simulé, mesuré, comparé. Maximum 100 mots. Corpus : liste énumérée de 3–4 objectifs, chacun ouvert par un verbe à l'infinitif.</div>
+          <textarea id="taObj" rows="8" placeholder="Objectifs du TIPE…"></textarea>
+          <div class="counter" id="cntObj"><span class="num">0 / 100 mots</span><div class="bar"><i></i></div></div>
+        </div>
+        <!-- Step 6 -->
+        <div data-step="6" class="step-panel" hidden>
+          <div class="cols" style="grid-template-columns: 260px 1fr; min-height: 420px">
+            <div class="panel" style="box-shadow:none">
+              <div class="panel-head"><span id="srcCount" class="badge">0 / 2–10</span>
+                <button class="btn sm" id="btnAddSource"><svg class="ico"><use href="#i-plus"/></svg>Référence</button>
+              </div>
+              <div class="panel-body" style="padding:6px"><div class="list" id="srcList"></div><div class="empty" id="srcEmpty">Aucune référence. Minimum 2.</div></div>
+            </div>
+            <div class="panel" style="box-shadow:none" id="srcDetail">
+              <div class="panel-head"><h3 id="srcDetailTitle">Sélectionnez une référence</h3>
+                <div class="row">
+                  <button class="btn sm danger" id="btnDelSource"><svg class="ico"><use href="#i-trash"/></svg></button>
+                </div>
+              </div>
+              <div class="panel-body" id="srcForm">
+                <div class="row" style="gap:10px">
+                  <div class="field grow"><label>Format SCEI (export)</label>
+                    <select id="sType"><option>Ouvrage</option><option>Publication</option><option>Conférence</option><option>Site internet</option></select></div>
+                  <div class="field grow"><label>Nature (interne)</label>
+                    <select id="sNature"><option>Livre</option><option>Article</option><option>Thèse</option><option>Cours</option><option>Vidéo</option><option>Norme</option><option>Site web</option></select></div>
+                  <div class="field grow"><label>Niveau</label>
+                    <select id="sLevel"><option value="">—</option><option>Vulgarisation</option><option>Prépa</option><option>L1-L2</option><option>L3-M1</option><option>M2-Recherche</option></select></div>
+                  <div class="field" style="width:90px"><label>Année</label><input id="sYear" placeholder="2024"></div>
+                </div>
+                <div class="field"><label id="lblAuthor">Auteur(s)</label><input id="sAuthor"></div>
+                <div class="field"><label id="lblTitle">Titre</label><input id="sTitle"></div>
+                <div class="field"><label id="lblDetails">Détails</label><input id="sDetails"></div>
+                <div class="row" style="gap:10px">
+                  <div class="field grow"><label>URL / DOI / ISBN</label><input id="sUrl"></div>
+                  <div class="field" style="width:160px" id="fldConsulted"><label>Consulté le</label><input id="sConsulted" type="date"></div>
+                </div>
+                <div class="hint" id="srcExportPreview" style="font-family:var(--mono)"></div>
+                <h5 class="small muted" style="margin:10px 0 6px">Annotations internes (non exportées)</h5>
+                <div class="field"><label>Résumé du contenu (2–3 phrases)</label><textarea id="sResume" rows="3"></textarea></div>
+                <div class="field"><label>Apport concret au TIPE (2–3 phrases)</label><textarea id="sApport" rows="3"></textarea></div>
+                <div class="field"><label>Regard critique (1–2 phrases)</label><textarea id="sCritique" rows="2"></textarea></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Export & preview drawer -->
+      <div class="drawer" id="mcotDrawer" style="margin:0">
+        <div class="row between">
+          <button class="btn ghost sm" id="btnDrawerToggle"><svg class="ico"><use href="#i-up"/></svg>Export &amp; Aperçu SCEI</button>
+          <div class="row">
+            <button class="btn sm" id="btnPreviewA4"><svg class="ico"><use href="#i-eye"/></svg>Aperçu PDF A4</button>
+            <button class="btn sm" id="btnOverleaf"><svg class="ico"><use href="#i-link"/></svg>Ouvrir dans Overleaf</button>
+          </div>
+        </div>
+        <div class="drawer-body" id="sceiPreview"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOT view -->
+  <div id="viewDot" class="panel" hidden>
+    <div class="panel-head">
+      <h3>DOT SCEI — faits marquants <span class="badge" id="dotSceiCount">0 / 4–8</span></h3>
+      <div class="row">
+        <span class="small muted">Seule cette liste est exportée vers <code>dot.tex</code></span>
+        <button class="btn sm primary" id="btnAddDotScei"><svg class="ico"><use href="#i-plus"/></svg>Jalon SCEI</button>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="hint">4 à 8 faits marquants, datés, ≤ 50 mots chacun, rédigés au passé une fois réalisés. Factuel : difficultés, rebonds, contacts extérieurs bienvenus ; <b>ni plan, ni résultats, ni interprétations</b>. Corpus : 6 jalons de ~20 mots, format « Mois Année » ; 60 % des DOT mentionnent une difficulté.</div>
+      <table class="grid dot-scei" id="dotSceiTable">
+        <thead><tr><th style="width:26px">#</th><th style="width:170px">Période</th><th>Fait marquant</th><th style="width:170px">Catégorie</th><th style="width:110px">Drapeaux</th><th style="width:90px">Objectif</th><th style="width:96px"></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="empty" id="dotSceiEmpty">Aucun jalon SCEI. Ajoutez-les au fil de l'eau, ou créez-en un depuis une phase du planning ci-dessous.</div>
+      <div class="val-box" id="dotValBox"></div>
+
+      <div class="sub-title"><h3 style="margin:0">Planning interne</h3><span class="badge">non exporté</span>
+        <button class="btn sm" id="btnAddMilestone" style="margin-left:auto"><svg class="ico"><use href="#i-plus"/></svg>Phase</button></div>
+      <table class="grid" id="dotTable">
+        <thead><tr><th style="width:22%">Phase</th><th style="width:120px">Début</th><th style="width:120px">Fin</th><th style="width:170px">Type</th><th style="width:120px">Statut</th><th>Description / livrable</th><th style="width:130px"></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="empty" id="dotEmpty">Aucune phase planifiée.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ TAB 3 : EXPÉRIENCES -->
+<section class="tab" data-tab="exp" hidden>
+  <div class="cols" style="grid-template-columns: 260px 1fr 320px">
+    <div class="panel">
+      <div class="panel-head"><h3>Index</h3><button class="btn sm primary" id="btnNewExp"><svg class="ico"><use href="#i-plus"/></svg>Nouvelle</button></div>
+      <div style="padding:8px 10px; border-bottom:1px solid var(--border); display:flex; gap:6px">
+        <input id="expSearch" placeholder="Rechercher…" style="padding:5px 8px">
+        <select id="expFilter" style="width:auto; padding:5px"><option value="">Tous</option><option value="completed">Terminé</option><option value="in_progress">En cours</option><option value="redo">À refaire</option></select>
+      </div>
+      <div class="panel-body" style="padding:6px"><div class="list" id="expList"></div><div class="empty" id="expEmpty">Aucune expérience.</div></div>
+    </div>
+
+    <div class="panel" id="expEditorPanel">
+      <div class="panel-head">
+        <div class="row grow" style="gap:8px">
+          <input id="eTitle" placeholder="Titre de l'expérience" style="font-weight:600; max-width:360px">
+          <input type="date" id="eDate" style="width:150px">
+          <select id="eStatus" style="width:auto"><option value="in_progress">En cours</option><option value="completed">Terminé</option><option value="redo">À refaire</option></select>
+        </div>
+        <div class="row">
+          <span class="small mono muted" id="eFile"></span>
+          <button class="btn sm" id="btnExpPreview"><svg class="ico"><use href="#i-eye"/></svg>Aperçu</button>
+          <button class="btn sm danger" id="btnDelExp" title="Supprimer"><svg class="ico"><use href="#i-trash"/></svg></button>
+        </div>
+      </div>
+      <div style="padding:10px 14px; border-bottom:1px solid var(--border); background:var(--surface-2)">
+        <div class="row" style="gap:8px">
+          <div class="grow"><label>Objectif mesurable</label><input id="eObjective"></div>
+          <div class="grow"><label>Matériel / appareillage</label><input id="eApparatus"></div>
+        </div>
+        <div class="row" style="gap:8px; margin-top:6px">
+          <div class="grow"><label>Variable indépendante</label><input id="eVarIndep"></div>
+          <div class="grow"><label>Variable dépendante</label><input id="eVarDep"></div>
+          <div class="grow"><label>Cible d'incertitude</label><input id="eUncert" placeholder="ex. ±2 %"></div>
+        </div>
+        <div class="row" style="gap:8px; margin-top:8px; align-items:center">
+          <label style="margin:0">Fichiers liés :</label>
+          <div class="row grow" id="eAttach" style="gap:4px"></div>
+          <button class="btn xs" id="btnAttach">+ Lier .png / .csv</button>
+        </div>
+      </div>
+      <div class="panel-body" style="padding:0; display:flex; flex-direction:column">
+        <textarea id="eBody" class="code" style="flex:1; border:none; border-radius:0; resize:none; min-height:200px; padding:14px" placeholder="Journal de l'expérience (LaTeX / Markdown)…" spellcheck="false"></textarea>
+        <div id="ePreview" class="preview" style="flex:1; overflow:auto; padding:14px" hidden></div>
+      </div>
+      <div class="panel-foot row between small muted">
+        <span>Sauvegarde automatique · <span class="kbd">Ctrl+S</span> pour forcer</span>
+        <span id="eStatusLine">—</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>Checkpoints labo</h3></div>
+      <div class="panel-body" style="flex:0 1 45%">
+        <div id="todoList"></div>
+        <div class="row" style="margin-top:8px"><input id="todoInput" placeholder="Nouvelle tâche… (Entrée)" style="padding:5px 8px"></div>
+      </div>
+      <div class="panel-head" style="border-top:1px solid var(--border)"><h3>Interprétation (→ log)</h3>
+      </div>
+      <div class="panel-body" style="display:flex; flex-direction:column; gap:8px">
+        <textarea id="interpBox" rows="7" placeholder="Collez ici l'interprétation physique, l'analyse d'erreurs ou l'ajustement de méthode…" style="flex:1"></textarea>
+        <div class="row">
+          <button class="btn sm primary" id="btnInsertInterp">Insérer dans le log</button>
+          <button class="btn sm" id="btnInterpTodo">→ Checkpoint</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ TAB 4 : VIEWER -->
+<section class="tab" data-tab="viewer" hidden>
+  <div class="cols" id="viewerCols" style="grid-template-columns: 1fr 360px">
+    <div class="panel">
+      <div class="pdf-toolbar">
+        <select id="pdfSelect" title="Fichier PDF"><option value="presentation.pdf">presentation.pdf</option></select>
+        <button class="btn sm" id="btnPdfRefresh" title="Rafraîchir la liste et recharger"><svg class="ico"><use href="#i-refresh"/></svg></button>
+        <span style="width:1px; height:22px; background:var(--border)"></span>
+        <button class="btn sm" id="btnPrev"><svg class="ico"><use href="#i-left"/></svg></button>
+        <input type="number" id="pdfPageInput" min="1" value="1">
+        <span class="muted small">/ <span id="pdfTotal">–</span></span>
+        <button class="btn sm" id="btnNext"><svg class="ico"><use href="#i-right"/></svg></button>
+        <span style="width:1px; height:22px; background:var(--border)"></span>
+        <button class="btn sm" id="btnZoomOut">−</button>
+        <span class="small mono" id="zoomLabel">Ajusté</span>
+        <button class="btn sm" id="btnZoomIn">+</button>
+        <button class="btn sm" id="btnZoomFit" title="Ajuster à la page (Ctrl+0)">Page</button>
+        <button class="btn sm" id="btnZoomWidth" title="Ajuster à la largeur">Largeur</button>
+        <button class="btn sm" id="btnFull" title="Plein écran"><svg class="ico"><use href="#i-full"/></svg></button>
+        <label class="row small" style="margin:0 0 0 auto; gap:6px; width:auto"><input type="checkbox" id="chkAutoReload" checked style="width:auto">Rechargement auto</label>
+        <span class="small faint" id="pdfStatus">Aucun PDF chargé</span>
+        <button class="btn sm ghost" id="btnNotesToggle" title="Afficher/masquer les notes"><svg class="ico"><use href="#i-panel"/></svg></button>
+      </div>
+      <div class="pdf-stage" id="pdfStage" tabindex="0">
+        <div class="placeholder" id="pdfPlaceholder">Ouvrez un workspace contenant <code>presentation.pdf</code>.<br>La rédaction et la compilation de la présentation sont déléguées à Claude Code. Le viewer se mettra à jour automatiquement à chaque nouvelle compilation par l'agent.</div>
+        <div class="pdf-pages" id="pdfPages"></div>
+      </div>
+    </div>
+    <div class="panel" id="notesPanel">
+      <div class="panel-head">
+        <select id="notesSelect" style="width:auto; max-width:200px"></select>
+        <div class="row">
+          <button class="btn xs" id="btnNoteNew" title="Nouveau fichier de notes">+</button>
+          <button class="btn xs" id="btnTimestamp" title="Insérer un horodatage"><svg class="ico"><use href="#i-clock"/></svg></button>
+        </div>
+      </div>
+      <div class="panel-body" style="padding:0; display:flex">
+        <textarea id="notesBody" style="flex:1; border:none; border-radius:0; resize:none; padding:14px; min-height:200px" placeholder="Remarques du professeur, questions du jury, repères de minutage, révisions diapo par diapo…"></textarea>
+      </div>
+      <div class="panel-foot small muted row between"><span id="notesFileLabel">notes/…</span><span id="notesStatus">—</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ TAB : CALENDRIER -->
+<section class="tab" data-tab="calendrier" hidden>
+  <div class="hint" style="flex:none">
+    <strong>Calendrier officiel SCEI · TIPE <span data-theme="annee">—</span></strong> — à titre d'information. Source : « Attendus pédagogiques », <span data-theme="source">—</span>.
+    Ces dates sont <strong>« en cours de validation et susceptibles de changer »</strong> : vérifiez-les sur
+    <a href="https://www.scei-concours.fr/tipe.html" target="_blank" rel="noopener">scei-concours.fr/tipe.html</a>
+    et corrigez-les ici si besoin (heures locales, France). Les dates modifiées sont enregistrées dans <code>workspace.json</code>.
+  </div>
+  <div class="cols" style="grid-template-columns: 1.15fr 1fr">
+    <div class="scroll">
+      <div class="row between" style="margin-bottom:10px">
+        <h2 style="margin:0">Les 3 étapes en ligne <span class="faint small">(SCEI &gt; Mon dossier &gt; TIPE)</span></h2>
+        <button class="btn sm" id="btnCalReset">Rétablir les dates officielles</button>
+      </div>
+      <div id="calSteps"></div>
+    </div>
+    <div class="scroll" id="calInfo"></div>
+  </div>
+</section>
+
+</main>
+
+<div class="toasts" id="toasts"></div>
+<div id="modalRoot"></div>
+<div id="slideRoot"></div>
+<form id="overleafForm" method="POST" action="https://www.overleaf.com/docs" target="_blank" hidden>
+  <input type="hidden" name="encoded_snip" id="overleafSnip">
+  <input type="hidden" name="snip_name" value="mcot.tex">
+  <input type="hidden" name="engine" value="pdflatex">
+</form>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="app/js/00_utils.js"></script>
+<script src="app/js/01_model.js"></script>
+<script src="app/js/02_fs.js"></script>
+<script src="app/js/03_sujet.js"></script>
+<script src="app/js/04_mcot.js"></script>
+<script src="app/js/05_tex.js"></script>
+<script src="app/js/06_dot.js"></script>
+<script src="app/js/07_experiences.js"></script>
+<script src="app/js/08_viewer.js"></script>
+<script src="app/js/11_readiness_zip.js"></script>
+<script src="app/js/12_calendar.js"></script>
+<script src="app/js/13_render.js"></script>
+<script src="app/js/14_tutorial_boot.js"></script>
+</body>
+</html>

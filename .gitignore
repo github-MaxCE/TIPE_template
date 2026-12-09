@@ -1,0 +1,16 @@
+# Sorties LaTeX
+*.aux
+*.log
+*.nav
+*.snm
+*.toc
+*.out
+*.vrb
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+/*.pdf
+# Divers
+__pycache__/
+*.zip
+.claude/settings.local.json
