@@ -36,12 +36,11 @@ Règles absolues :
 - `.claude/rules/` : règles chargées selon les fichiers touchés. À lire avant : `schemas-json.md` (toute écriture JSON), `mcot_dot_blueprint.md` (MCOT/DOT), `tipe_blueprint.md` (structurer la présentation), `app-ui.md` (interface).
 
 ## Créer la présentation
-Aucun squelette n'est fourni : construis-la selon le sujet et le travail réel de l'élève.
-1. Lis `.claude/methodologie_tipe.md` (« Étape 2 : support de présentation ») et `.claude/rules/tipe_blueprint.md` (arc et volumes observés : des repères, pas un plan imposé).
-2. Propose à l'élève un plan diapo par diapo, à partir de ce qu'il a réellement fait ; attends son accord. Une partie qu'il n'a pas (expérience, simulation) n'a pas de section.
-3. Crée `tex/presentation.tex` (Beamer `aspectratio=43`, numéros de diapositives, numéro de candidat sur la première, pas de nom de lycée) et un fichier `tex/presentation/NN_slug.tex` par section retenue.
-4. S'il y a des programmes, ajoute leurs listings en annexe après la conclusion.
-5. Compile.
+Aucun squelette n'est fourni. **La structure par défaut vient uniquement de `.claude/rules/tipe_blueprint.md`** (analyse des présentations publiées sur cpge-paradise) : ne la calque sur aucune autre présentation et n'y ajoute pas tes préférences.
+1. Lis ce fichier et `.claude/methodologie_tipe.md` (« Étape 2 : support de présentation »).
+2. Propose un plan diapo par diapo à partir du **gabarit médian (§4)** et des volumes (§1), rempli avec ce que l'élève a réellement fait. Une phase qu'il n'a pas (expérience, simulation) est retirée, jamais inventée.
+3. **L'élève décide** : il peut changer l'ordre, les sections, le nombre de diapos, le style ou l'outil. Signale ce qui s'écarte du gabarit, puis suis son choix. Seules les contraintes officielles du guide restent obligatoires ; préviens-le s'il en enfreint une.
+4. Après son accord, crée les fichiers (par défaut en Beamer : `tex/presentation.tex` et un `tex/presentation/NN_slug.tex` par section), puis compile.
 
 ## Validation LaTeX
 Après toute modification de `tex/presentation*` ou d'une expérience (jamais `mcot.tex` / `dot.tex`) : `latexmk -pdf -interaction=nonstopmode <fichier.tex>` depuis la racine, sans `-cd` ; corrige jusqu'au succès ; nettoie avec `latexmk -c` (jamais `-C`). Détails : `.claude/skills/compile/SKILL.md`.
