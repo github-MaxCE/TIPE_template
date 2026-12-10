@@ -48,5 +48,8 @@ Turn my TIPE folder (this one) into a local clone of https://github.com/github-M
 ## Avertissement
 Les résumés de consignes et les statistiques ne remplacent pas les textes officiels (SCEI, BO). Les fichiers de programme reprennent les programmes publiés au Bulletin officiel. Les agents aident à travailler, mais le TIPE doit rester votre travail.
 
+## Contribuer
+Vous avez amélioré un outil ? Demandez à votre agent de le partager (skill `contribute`) : il prépare une pull request, ou, sans compte GitHub, un fichier zip à envoyer à la personne qui vous a partagé ce dépôt.
+
 ## Licence
 MIT (voir `LICENSE`). Elle couvre le code, les consignes et les gabarits de ce dépôt. Les programmes officiels reproduits dans `.claude/skills/programme-*/programme/` proviennent du Bulletin officiel et restent soumis aux conditions de leurs auteurs.

@@ -45,6 +45,9 @@ Aucun squelette n'est fourni. **La structure par défaut vient uniquement de `.c
 ## Validation LaTeX
 Après toute modification de `tex/presentation*` ou d'une expérience (jamais `mcot.tex` / `dot.tex`) : `latexmk -pdf -interaction=nonstopmode <fichier.tex>` depuis la racine, sans `-cd` ; corrige jusqu'au succès ; nettoie avec `latexmk -c` (jamais `-C`). Détails : `.claude/skills/compile/SKILL.md`.
 
+## Partager les améliorations
+Quand l'élève a obtenu un changement **utile à d'autres** dans les outils (interface, règles, skills, guide, ces consignes), et qu'il fonctionne, propose en une phrase de le partager avec le dépôt modèle (skill `contribute`). C'est facultatif : propose une seule fois par amélioration, n'insiste pas, et ne partage jamais le contenu du TIPE. Si les consignes du projet prévoient leur propre procédure de publication, suis-la.
+
 ## Procédures (skills)
 Fichiers `.claude/skills/<nom>/SKILL.md`. Si ton outil ne les charge pas seul, lis le fichier avant d'effectuer la tâche.
 - `compile` : compiler un `.tex`.
@@ -52,4 +55,5 @@ Fichiers `.claude/skills/<nom>/SKILL.md`. Si ton outil ne les charge pas seul, l
 - `gen-exp-latex` : rédiger le LaTeX d'une expérience.
 - `mcot-check` : contrôler MCOT et DOT.
 - `source` : ajouter une référence.
+- `contribute` : partager une amélioration d'outil (pull request ou zip).
 - `programme-maths`, `programme-physique` : programmes officiels.
