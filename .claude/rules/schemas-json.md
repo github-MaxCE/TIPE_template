@@ -31,7 +31,12 @@ Se charge quand tu travailles sur `workspace.json`, `tex/mcot.json` ou `tex/dot.
       "varDep": "Grandeur mesurée",
       "uncertainty": "±2 %",
       "attachments": ["courbe1.png"],
-      "todos": [ { "text": "Refaire la mesure à froid", "done": false } ]
+      "todos": [ { "text": "Refaire la mesure à froid", "done": false } ],
+      "steps": [
+        { "id": "st_01", "section": "1. Étalonnage", "text": "Action à faire", "detail": "Comment faire, valeur attendue",
+          "fields": [ { "label": "Résistance Re", "unit": "Ω", "value": "" } ],
+          "done": false, "doneAt": "", "remark": "", "files": ["experiences/exp_01_fichiers/st_01_montage.jpg"] }
+      ]
     }
   ],
   "viewer": { "pdfFile": "presentation.pdf", "lastPage": 1 },
@@ -40,6 +45,8 @@ Se charge quand tu travailles sur `workspace.json`, `tex/mcot.json` ou `tex/dot.
   "updatedAt": "AAAA-MM-JJT12:00:00.000Z"
 }
 ```
+`experiencesIndex[].steps` (facultatif, vue « Étapes ») : protocole à cocher, dans l'ordre ; les étapes consécutives de même `section` sont regroupées ; texte brut, sans LaTeX. L'interface n'affiche que `text` (titre court) ; `detail` se déplie : une ligne (`\n`) = une sous-étape numérotée, et une ligne commençant par « Attendu : » ou « Attention : » devient un encadré. `fields` (facultatif) : une case par grandeur à relever, `unit` peut être vide, `value` est un texte (virgule décimale possible). `files` : photos et fichiers joints, copiés par l'interface dans `experiences/<id>_fichiers/`. `done`, `doneAt`, `remark`, `fields[].value` et `files` appartiennent à l'élève : l'agent les lit (valeurs relevées) mais ne les modifie pas.
+
 `calendar` (onglet « Calendrier » de l'interface, informatif) : ne contient que les dates **modifiées** par l'élève, par étape `e1` (Titre et MCOT), `e2` (Présentation), `e3` (Validation), au format local `YYYY-MM-DDTHH:MM`. Absent ou `{}` = dates officielles SCEI lues dans `.claude/THEME.md`.
 
 ### `tex/mcot.json`

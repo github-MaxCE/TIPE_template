@@ -411,3 +411,36 @@ table.grid .acts { white-space: nowrap; text-align: right; }
   nav.tabs button { padding: 6px 9px; font-size: 12.5px; }
   .ws-name { display: none; }
 }
+
+/* Experiences: step-by-step view */
+@media (min-width: 1001px) { .cols.steps-mode { grid-template-columns: 260px 1fr !important; } }
+.steps-progress { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.steps-progress .bar { flex: 1; height: 6px; border-radius: 3px; background: var(--surface-3); overflow: hidden; }
+.steps-progress .bar > div { height: 100%; background: var(--ok); transition: width .2s; }
+.step-section { margin: 18px 0 8px; }
+.step { display: flex; align-items: flex-start; gap: 12px; padding: 12px; margin-bottom: 8px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.step.current { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.step > input[type=checkbox] { width: 20px; height: 20px; flex: none; margin: 1px 0 0; cursor: pointer; }
+.step-main { flex: 1; min-width: 0; }
+.step-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 0; border: none; background: none; text-align: left; font-size: 15px; font-weight: 600; cursor: pointer; }
+.step-title .ico { width: 16px; height: 16px; flex: none; color: var(--muted); transition: transform .15s; }
+.step.open .step-title .ico { transform: rotate(90deg); }
+.step-peek { margin-top: 2px; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.step-detail { margin-top: 10px; line-height: 1.55; }
+.step-detail ol { margin: 0; padding-left: 22px; }
+.step-detail li { margin-bottom: 5px; }
+.step-note { margin: 8px 0; padding: 6px 10px; border-radius: var(--radius-sm); background: var(--ok-soft); }
+.step-note.warn { background: var(--warn-soft); }
+.step-remark { min-height: 36px; margin-top: 8px; field-sizing: content; }
+.step.done { background: var(--surface-2); }
+.step.done .step-title { color: var(--muted); }
+.step.drop { outline: 2px dashed var(--accent); outline-offset: 2px; }
+.step-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px 14px; margin-top: 10px; align-items: end; }
+.step-fields label { margin: 0; }
+.step-fields .val { display: flex; align-items: center; gap: 6px; margin-top: 3px; }
+.step-fields .unit { min-width: 24px; color: var(--muted); }
+.step-files { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 4px; }
+.step-file { display: flex; align-items: flex-start; }
+.step-file .thumb { padding: 4px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); font-size: 12px; cursor: pointer; overflow: hidden; }
+.step-file .thumb:has(img) { padding: 0; }
+.step-file img { display: block; height: 84px; max-width: 160px; object-fit: cover; }

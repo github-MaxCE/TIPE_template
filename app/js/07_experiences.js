@@ -50,7 +50,143 @@ function renderExpEditor() {
   $('#eBody').value = e ? expText : '';
   renderAttachments(); renderTodos();
   if (!$('#ePreview').hidden) renderExpPreview();
+  setExpView(expView);
   setExpStatusLine(e ? `${countWords(expText)} mots` : '—');
+}
+/* Vue « Étapes » (protocole à suivre, une remarque par étape) ou « Journal » (texte LaTeX) */
+let expView = 'steps';   // vue par défaut, avec ou sans workspace ; ensuite, dernier choix de l'élève
+const openSteps = new Set();   // étapes dépliées (clé : expérience + étape), non enregistré
+/* Une ligne de `detail` = une sous-étape numérotée ; « Attendu : » et « Attention : » donnent un encadré */
+function stepDetail(detail) {
+  const box = h('div', { class: 'step-detail' }); let list = null;
+  for (const line of (detail || '').split('\n').map(x => x.trim()).filter(Boolean)) {
+    const m = line.match(/^(Attendu|Attention)\s*:\s*(.*)$/);
+    if (m) { box.append(h('div', { class: 'step-note' + (m[1] === 'Attention' ? ' warn' : '') }, h('b', {}, m[1] + ' : '), m[2])); continue; }
+    if (!list) box.append(list = h('ol'));
+    list.append(h('li', {}, line));
+  }
+  return box;
+}
+function setExpView(v) {
+  expView = v; const steps = v === 'steps';
+  $$('#expViewSeg button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  $('#eSteps').hidden = !steps;
+  for (const id of ['eJournal', 'eMeta', 'expSide', 'btnExpPreview', 'eFile']) $('#' + id).hidden = steps;
+  $('#expCols').classList.toggle('steps-mode', steps);
+  if (steps) renderSteps();
+}
+/* Champs de valeurs d'une étape : [{ label, unit, value }] ; value = texte saisi par l'élève */
+function stepFields(s) {
+  return h('div', { class: 'step-fields' }, (s.fields || []).map(f => {
+    const input = h('input', { inputmode: 'decimal', autocomplete: 'off', oninput: ev => { f.value = ev.target.value; markDirty(); } });
+    input.value = f.value || '';
+    return h('label', {}, h('span', {}, f.label), h('span', { class: 'val' }, input, f.unit ? h('span', { class: 'unit' }, f.unit) : null));
+  }));
+}
+function stepPeek(s) {
+  const n = (s.files || []).length;
+  return [...(s.fields || []).filter(f => f.value).map(f => `${f.label} = ${f.value}${f.unit ? ' ' + f.unit : ''}`), s.remark, n ? `${n} fichier${n > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
+}
+/* Fichiers d'une étape : copiés dans experiences/<exp>_fichiers/, chemins dans s.files */
+const IMG_RE = /\.(png|jpe?g|webp|gif|bmp|avif)$/i;
+async function addStepFiles(e, s, files) {
+  if (!files.length) return;
+  if (!dirHandle) { toast('Ouvrez d\'abord un workspace', 'warn'); return; }
+  let n = 0;
+  for (const file of files) {
+    const m = /^(.*?)(\.[A-Za-z0-9]+)?$/.exec(file.name || 'image.png');
+    const base = `experiences/${e.id}_fichiers/${s.id}_${slugify(m[1])}`; const ext = (m[2] || '').toLowerCase();
+    let path = base + ext; let k = 2;
+    while (await fileExists(path)) path = `${base}_${k++}${ext}`;
+    try { await writeWorkspaceFile(path, file); (s.files ||= []).push(path); n++; }
+    catch (err) { toast(`${file.name} non enregistré : ${err.message}`, 'danger', 8000); }
+  }
+  if (!n) return;
+  markDirty(); renderSteps(); toast(`${n} fichier${n > 1 ? 's enregistrés' : ' enregistré'} dans experiences/${e.id}_fichiers/`, 'ok');
+}
+/* Coller : étape où se trouve le curseur, sinon la dernière cliquée encore ouverte, sinon la seule ouverte */
+let lastStepId = null;
+function onStepPaste(ev) {
+  const files = [...(ev.clipboardData?.files || [])]; const e = currentExp();
+  if (!files.length || !e || activeTab !== 'exp' || expView !== 'steps' || $('#modalRoot').childElementCount) return;
+  if (ev.target.matches?.('input, textarea') && ev.clipboardData.types.includes('text/plain')) return;   // texte copié avec un rendu image : on colle le texte
+  const open = $$('#stepList .step.open');
+  const card = ev.target.closest?.('.step.open') || open.find(c => c.dataset.step === lastStepId) || (open.length === 1 ? open[0] : null);
+  ev.preventDefault();
+  if (!card) { toast(open.length ? 'Cliquez d\'abord dans l\'étape voulue, puis collez' : 'Ouvrez d\'abord une étape, puis collez', 'warn'); return; }
+  addStepFiles(e, e.steps.find(s => s.id === card.dataset.step), files);
+}
+async function pasteIntoStep(e, s) {
+  try {
+    const files = [];
+    for (const item of await navigator.clipboard.read()) {
+      const type = item.types.find(t => t.startsWith('image/'));
+      if (type) files.push(new File([await item.getType(type)], 'image.' + type.slice(6).replace('jpeg', 'jpg').replace(/\+.*/, ''), { type }));
+    }
+    if (files.length) await addStepFiles(e, s, files); else toast('Aucune image dans le presse-papiers', 'warn');
+  } catch { toast('Accès au presse-papiers refusé : utilisez Ctrl+V', 'warn'); }
+}
+async function openStepFile(path) {
+  try {
+    const { dir, name } = await getDirFor(path, false);
+    const url = URL.createObjectURL(await (await dir.getFileHandle(name)).getFile());
+    window.open(url, '_blank'); setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch { toast(`${path} introuvable`, 'warn'); }
+}
+function stepFiles(e, s) {
+  const pick = h('input', { type: 'file', multiple: true, hidden: true, onchange: ev => addStepFiles(e, s, [...ev.target.files]) });
+  const wrap = h('div', { class: 'step-files' });
+  for (const path of s.files || []) {
+    const name = path.split('/').pop(); const open = h('button', { class: 'thumb', title: `Ouvrir ${name}`, onclick: () => openStepFile(path) }, name);
+    if (IMG_RE.test(name) && dirHandle) (async () => {
+      try {
+        const { dir } = await getDirFor(path, false);
+        const url = URL.createObjectURL(await (await dir.getFileHandle(name)).getFile());
+        const img = h('img', { alt: name, src: url, onload: () => URL.revokeObjectURL(url), onerror: () => URL.revokeObjectURL(url) });
+        open.replaceChildren(img);
+      } catch { open.textContent = `${name} (introuvable)`; }
+    })();
+    wrap.append(h('div', { class: 'step-file' }, open, h('button', { class: 'btn xs ghost', title: `Supprimer ${name}`, onclick: async () => {
+      if (!(await confirmModal('Supprimer le fichier', `Supprimer définitivement ${path} ?`, 'Supprimer'))) return;
+      await deleteWorkspaceFile(path); s.files = s.files.filter(x => x !== path); markDirty(); renderSteps();
+    } }, icon('i-x'))));
+  }
+  wrap.append(pick, h('button', { class: 'btn sm', onclick: () => pick.click() }, icon('i-plus'), 'Photo ou fichier'), h('button', { class: 'btn sm', title: 'Coller l\'image du presse-papiers (Ctrl+V)', onclick: () => pasteIntoStep(e, s) }, icon('i-copy'), 'Coller'), h('span', { class: 'small faint' }, 'ou glisser ici'));
+  return wrap;
+}
+function renderSteps() {
+  const e = currentExp(); const wrap = $('#stepList'); const box = $('#eSteps'); const top = box.scrollTop;
+  wrap.innerHTML = '';
+  const steps = e?.steps || []; const done = steps.filter(s => s.done).length;
+  $('#stepBar').style.width = steps.length ? `${100 * done / steps.length}%` : '0';
+  $('#stepCount').textContent = `${done} / ${steps.length}`;
+  if (!steps.length) { wrap.append(h('div', { class: 'empty' }, e ? 'Aucune étape. Ajoutez-en une ci-dessous, ou demandez le protocole à l\'agent.' : dirHandle ? 'Sélectionnez ou créez une expérience.' : 'Ouvrez un workspace pour voir les étapes de vos expériences.')); return; }
+  const current = steps.find(s => !s.done); let section = null;
+  steps.forEach((s, i) => {
+    if ((s.section || '') !== section) { section = s.section || ''; if (section) wrap.append(h('h3', { class: 'step-section' }, section)); }
+    const remark = h('textarea', { class: 'step-remark', rows: 1, placeholder: 'Remarques, valeurs relevées…', 'aria-label': `Remarques de l'étape ${i + 1}`, oninput: ev => { s.remark = ev.target.value; markDirty(); } });
+    remark.value = s.remark || '';
+    const key = `${e.id}/${s.id}`; const isOpen = openSteps.has(key);
+    const card = h('div', { class: 'step' + (isOpen ? ' open' : '') + (s.done ? ' done' : '') + (s === current ? ' current' : '') },
+      h('input', { type: 'checkbox', checked: !!s.done, 'aria-label': `Étape ${i + 1} faite`, onchange: ev => { s.done = ev.target.checked; s.doneAt = s.done ? nowStamp() : ''; markDirty(); renderSteps(); } }),
+      h('div', { class: 'step-main' },
+        h('button', { class: 'step-title', 'aria-expanded': String(isOpen), onclick: () => { if (isOpen) openSteps.delete(key); else openSteps.add(key); renderSteps(); } },
+          h('span', {}, `${i + 1}. ${s.text}`), icon('i-right')),
+        !isOpen && stepPeek(s) ? h('div', { class: 'step-peek' }, stepPeek(s)) : null,
+        isOpen ? h('div', {}, stepDetail(s.detail), s.fields?.length ? stepFields(s) : null, remark, stepFiles(e, s), s.done && s.doneAt ? h('div', { class: 'small faint' }, `Fait le ${s.doneAt}`) : null) : null),
+      h('button', { class: 'btn xs ghost', title: 'Supprimer l\'étape', onclick: async () => {
+        if (!(await confirmModal('Supprimer l\'étape', `Supprimer « ${s.text} », ses valeurs et sa remarque ? Les fichiers joints restent dans le dossier.`, 'Supprimer'))) return;
+        e.steps = e.steps.filter(x => x !== s); markDirty(); renderSteps();
+      } }, icon('i-x')));
+    if (isOpen) {
+      card.addEventListener('dragover', ev => { if (ev.dataTransfer.types.includes('Files')) { ev.preventDefault(); card.classList.add('drop'); } });
+      card.addEventListener('dragleave', ev => { if (!card.contains(ev.relatedTarget)) card.classList.remove('drop'); });
+      card.addEventListener('drop', ev => { card.classList.remove('drop'); if (ev.dataTransfer.files.length) { ev.preventDefault(); addStepFiles(e, s, [...ev.dataTransfer.files]); } });
+      card.dataset.step = s.id; card.addEventListener('pointerdown', () => { lastStepId = s.id; });
+    }
+    wrap.append(card);
+  });
+  box.scrollTop = top;
 }
 function setExpStatusLine(t) { $('#eStatusLine').textContent = t; }
 async function selectExperience(id) {
@@ -67,7 +203,7 @@ async function newExperience(prefill = {}) {
   const n = ws.experiencesIndex.length + 1;
   let id = `exp_${String(n).padStart(2, '0')}`; let k = n;
   while (ws.experiencesIndex.some(e => e.id === id)) id = `exp_${String(++k).padStart(2, '0')}`;
-  const e = { id, title, date: todayISO(), status: 'in_progress', file: `experiences/${id}_${slugify(title)}.tex`, objective: prefill.objective || '', apparatus: '', varIndep: '', varDep: '', uncertainty: '', attachments: [], todos: [] };
+  const e = { id, title, date: todayISO(), status: 'in_progress', file: `experiences/${id}_${slugify(title)}.tex`, objective: prefill.objective || '', apparatus: '', varIndep: '', varDep: '', uncertainty: '', attachments: [], todos: [], steps: [] };
   ws.experiencesIndex.push(e);
   const body = expSkeleton(e, prefill.body || '');
   await writeWorkspaceFile(e.file, body);
@@ -77,6 +213,8 @@ async function newExperience(prefill = {}) {
   return e;
 }
 function bindExpEditor() {
+  document.addEventListener('paste', onStepPaste);
+  setExpView(expView);
   for (const [id, key] of Object.entries(EXP_META)) $('#' + id).addEventListener('input', e => {
     const x = currentExp(); if (!x) return; x[key] = e.target.value; markDirty();
     const i = ws.experiencesIndex.indexOf(x); const items = $$('#expList .list-item');
@@ -98,6 +236,13 @@ function bindExpEditor() {
     if (currentExpId) await selectExperience(currentExpId); else { renderExpList(); renderExpEditor(); }
   });
   $('#btnExpPreview').addEventListener('click', () => { const p = $('#ePreview'), b = $('#eBody'); p.hidden = !p.hidden; b.hidden = !p.hidden; if (!p.hidden) renderExpPreview(); });
+  $('#expViewSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setExpView(b.dataset.view); });
+  $('#stepInput').addEventListener('keydown', e => {
+    const t = e.target.value.trim(); const x = currentExp(); if (e.key !== 'Enter' || !t || !x) return;
+    x.steps = x.steps || [];
+    x.steps.push({ id: uid('st'), section: x.steps.at(-1)?.section || '', text: t, detail: '', done: false, doneAt: '', remark: '' });
+    e.target.value = ''; markDirty(); renderSteps();
+  });
   $('#btnAttach').addEventListener('click', attachFiles);
   $('#todoInput').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.value.trim()) { const x = currentExp(); if (!x) return; x.todos.push({ text: e.target.value.trim(), done: false }); e.target.value = ''; markDirty(); renderTodos(); } });
   $('#btnInsertInterp').addEventListener('click', () => {

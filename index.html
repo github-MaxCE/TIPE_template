@@ -285,7 +285,7 @@
 
 <!-- ============================================================ TAB 3 : EXPÉRIENCES -->
 <section class="tab" data-tab="exp" hidden>
-  <div class="cols" style="grid-template-columns: 260px 1fr 320px">
+  <div class="cols" id="expCols" style="grid-template-columns: 260px 1fr 320px">
     <div class="panel">
       <div class="panel-head"><h3>Index</h3><button class="btn sm primary" id="btnNewExp"><svg class="ico"><use href="#i-plus"/></svg>Nouvelle</button></div>
       <div style="padding:8px 10px; border-bottom:1px solid var(--border); display:flex; gap:6px">
@@ -303,12 +303,13 @@
           <select id="eStatus" style="width:auto"><option value="in_progress">En cours</option><option value="completed">Terminé</option><option value="redo">À refaire</option></select>
         </div>
         <div class="row">
+          <div class="seg" id="expViewSeg"><button data-view="steps">Étapes</button><button data-view="journal">Journal</button></div>
           <span class="small mono muted" id="eFile"></span>
           <button class="btn sm" id="btnExpPreview"><svg class="ico"><use href="#i-eye"/></svg>Aperçu</button>
           <button class="btn sm danger" id="btnDelExp" title="Supprimer"><svg class="ico"><use href="#i-trash"/></svg></button>
         </div>
       </div>
-      <div style="padding:10px 14px; border-bottom:1px solid var(--border); background:var(--surface-2)">
+      <div id="eMeta" style="padding:10px 14px; border-bottom:1px solid var(--border); background:var(--surface-2)">
         <div class="row" style="gap:8px">
           <div class="grow"><label>Objectif mesurable</label><input id="eObjective"></div>
           <div class="grow"><label>Matériel / appareillage</label><input id="eApparatus"></div>
@@ -324,7 +325,12 @@
           <button class="btn xs" id="btnAttach">+ Lier .png / .csv</button>
         </div>
       </div>
-      <div class="panel-body" style="padding:0; display:flex; flex-direction:column">
+      <div class="panel-body" id="eSteps" hidden>
+        <div class="steps-progress"><div class="bar"><div id="stepBar"></div></div><span class="small muted" id="stepCount"></span></div>
+        <div id="stepList"></div>
+        <div class="row" style="margin-top:12px"><input id="stepInput" placeholder="Ajouter une étape… (Entrée)"></div>
+      </div>
+      <div class="panel-body" id="eJournal" style="padding:0; display:flex; flex-direction:column">
         <textarea id="eBody" class="code" style="flex:1; border:none; border-radius:0; resize:none; min-height:200px; padding:14px" placeholder="Journal de l'expérience (LaTeX / Markdown)…" spellcheck="false"></textarea>
         <div id="ePreview" class="preview" style="flex:1; overflow:auto; padding:14px" hidden></div>
       </div>
@@ -334,7 +340,7 @@
       </div>
     </div>
 
-    <div class="panel">
+    <div class="panel" id="expSide">
       <div class="panel-head"><h3>Checkpoints labo</h3></div>
       <div class="panel-body" style="flex:0 1 45%">
         <div id="todoList"></div>
