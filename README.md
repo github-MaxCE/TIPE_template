@@ -9,18 +9,26 @@ Pas besoin de savoir programmer ni d'utiliser un terminal.
 
 ---
 
-## 1. Récupérer le dossier
-
-1. Téléchargez le dossier : sur la page GitHub, bouton vert **Code**, puis **Download ZIP** (ou utilisez le zip qu'on vous a envoyé).
-2. Décompressez-le et rangez-le où vous voulez, par exemple dans `Documents`, puis renommez-le `TIPE`.
-
-Un dossier = un TIPE. Gardez-le au même endroit toute l'année.
-
-## 2. Ouvrir le dossier avec Claude
+## 1. Installer le dossier avec Claude
 
 1. Installez l'application **Claude** pour ordinateur (Windows ou Mac) depuis [claude.ai/download](https://claude.ai/download) et connectez-vous.
-2. Passez dans l'onglet **Code** de l'application, puis choisissez votre dossier `TIPE`.
-3. Parlez-lui normalement, en français. Claude lit tout seul les consignes du dossier.
+2. Créez un dossier vide, par exemple `TIPE` dans `Documents`. Un dossier = un TIPE : gardez-le au même endroit toute l'année.
+3. Dans l'application Claude, passez dans l'onglet **Code** et choisissez ce dossier vide.
+4. Collez-lui ce message :
+
+```text
+Installe dans ce dossier (vide) le modèle de TIPE https://github.com/github-MaxCE/TIPE_template :
+1. Si git n'est pas installé, guide-moi pas à pas pour l'installer.
+2. Clone le dépôt directement dans ce dossier (git clone <url> .), puis désactive l'envoi : git remote set-url --push origin DISABLED. Rien ne doit jamais être envoyé en ligne.
+3. Ajoute à la fin de CLAUDE.md : « Pour mettre à jour : committer mes changements, puis git pull. En cas de conflit, garder mon contenu et prendre les changements d'outils du modèle. Ne jamais pousser. » et committe.
+4. Vérifie que .claude/THEME.md correspond à l'année en cours, puis présente-moi le dossier en quelques lignes simples.
+```
+
+Claude va demander l'autorisation de lancer quelques commandes : acceptez. Une fois l'installation finie, le dossier est prêt.
+
+## 2. Travailler avec Claude
+
+Ouvrez toujours ce dossier dans l'onglet **Code** de Claude, et parlez-lui normalement, en français. Claude lit tout seul les consignes du dossier.
 
 Pour commencer, essayez par exemple :
 
@@ -59,7 +67,12 @@ Le PDF apparaît à la racine du dossier (`presentation.pdf`) et s'affiche aussi
 
 ## 5. Recevoir les nouvelles versions
 
-Le dossier modèle s'améliore au fil de l'année. Pour récupérer les nouveautés sans rien perdre de votre travail, collez ce message à Claude **une seule fois** :
+Le dossier modèle s'améliore au fil de l'année. Pour récupérer les nouveautés sans rien perdre de votre travail, dites simplement à Claude : **« Mets à jour mon dossier TIPE. »**
+
+<details>
+<summary>Vous aviez déjà commencé votre TIPE dans un autre dossier ?</summary>
+
+Ouvrez ce dossier-là dans l'onglet **Code** de Claude et collez-lui ce message. Claude le rattache au modèle sans rien effacer (il fait d'abord une sauvegarde et vous montre son plan). Ensuite, « Mets à jour mon dossier TIPE » fonctionnera aussi.
 
 ```text
 Turn my TIPE folder (this one) into a local clone of https://github.com/github-MaxCE/TIPE_template, so I can pull updates directly into it. Nothing is ever pushed.
@@ -71,7 +84,7 @@ Turn my TIPE folder (this one) into a local clone of https://github.com/github-M
 5. Add to CLAUDE.md: "To update: commit my changes, then git pull. On conflicts, keep my content and take the template's tool changes. Never push."
 ```
 
-Ensuite, il suffira de lui dire : **« Mets à jour mon dossier TIPE. »** Le message marche aussi si vous aviez déjà commencé votre TIPE dans un autre dossier : ouvrez ce dossier-là avec Claude et collez-le.
+</details>
 
 ## 6. Ce qu'il faut garder en tête
 
