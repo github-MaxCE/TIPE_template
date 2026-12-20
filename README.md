@@ -2,19 +2,21 @@
 
 Un dossier prêt à l'emploi pour mener son TIPE en CPGE (pensé pour la filière MP), avec deux outils :
 
-- **une interface** à ouvrir dans le navigateur, pour remplir sa MCOT et son DOT, tenir le journal de ses expériences et suivre le calendrier SCEI ;
+- **une interface** dans le navigateur, pour remplir sa MCOT et son DOT, tenir le journal de ses expériences et suivre le calendrier SCEI ;
 - **Claude**, qui connaît déjà les consignes officielles du TIPE, les programmes de maths et de physique-chimie, et la façon dont ce dossier est rangé.
 
-Pas besoin de savoir programmer ni d'utiliser un terminal. Vous utilisez plutôt Gemini ou ChatGPT ? Voir [Avec un autre assistant](#8-avec-un-autre-assistant).
+> [!NOTE]
+> Pas besoin de savoir programmer ni d'utiliser un terminal : vous parlez à Claude, il s'occupe du reste.
+> Vous utilisez plutôt Gemini ou ChatGPT ? Voir [Avec un autre assistant](#8-avec-un-autre-assistant).
 
 ---
 
-## 1. Installer le dossier avec Claude
+## 1. Installer le dossier
 
-1. Installez l'application **Claude** pour ordinateur (Windows ou Mac) depuis [claude.ai/download](https://claude.ai/download) et connectez-vous.
-2. Créez un dossier vide, par exemple `TIPE` dans `Documents`. Un dossier = un TIPE : gardez-le au même endroit toute l'année.
-3. Dans l'application Claude, passez dans l'onglet **Code** et choisissez ce dossier vide.
-4. Collez-lui ce message :
+1. Installez l'application **Claude** pour ordinateur depuis [claude.ai/download](https://claude.ai/download) et connectez-vous.
+2. Créez un dossier vide, par exemple `TIPE` dans `Documents`.
+3. Dans Claude, ouvrez l'onglet **Code** et choisissez ce dossier.
+4. Collez ce message à Claude :
 
 ```text
 Installe dans ce dossier (vide) le modèle de TIPE https://github.com/github-MaxCE/TIPE_template :
@@ -24,55 +26,59 @@ Installe dans ce dossier (vide) le modèle de TIPE https://github.com/github-Max
 4. Vérifie que .claude/THEME.md correspond à l'année en cours, puis présente-moi le dossier en quelques lignes simples.
 ```
 
-Claude va demander l'autorisation de lancer quelques commandes : acceptez. Une fois l'installation finie, le dossier est prêt.
+> [!TIP]
+> Claude va demander l'autorisation de lancer quelques commandes : c'est normal, acceptez.
+
+> [!IMPORTANT]
+> Un dossier = un TIPE. Gardez-le au même endroit toute l'année : tout votre travail est dedans.
 
 ## 2. Travailler avec Claude
 
-Ouvrez toujours ce dossier dans l'onglet **Code** de Claude, et parlez-lui normalement, en français. Claude lit tout seul les consignes du dossier.
+Ouvrez toujours ce dossier dans l'onglet **Code** de Claude, et parlez-lui normalement. Il lit tout seul les consignes du dossier.
 
-Pour commencer, essayez par exemple :
+Quelques idées pour commencer :
 
-> Explique-moi comment se déroule le TIPE cette année et ce que je dois rendre, et quand.
+- « Explique-moi comment se déroule le TIPE cette année, ce que je dois rendre et quand. »
+- « Mon idée de sujet : … Est-ce qu'elle colle au thème de l'année ? Aide-moi à formuler une problématique. »
+- « Je veux faire une expérience pour mesurer … Crée-la avec un protocole étape par étape. »
+- « Relis ma MCOT et dis-moi ce qui ne va pas avant le dépôt sur SCEI. »
+- « Ajoute cette source à ma bibliographie : … »
+- « Crée ma présentation à partir de ce que j'ai fait. »
+- « Est-ce que la transformée de Fourier est au programme de MP ? »
 
-> Mon idée de sujet : … Est-ce qu'elle colle au thème de l'année ? Aide-moi à formuler une problématique.
-
-> Je veux faire une expérience pour mesurer … Crée-la avec un protocole étape par étape.
-
-> Relis ma MCOT et dis-moi ce qui ne va pas avant le dépôt sur SCEI.
-
-> Ajoute cette source à ma bibliographie : …
-
-> Crée ma présentation à partir de ce que j'ai fait.
-
-> Est-ce que la transformée de Fourier est au programme de MP ?
-
-Si Claude vous demande l'autorisation de modifier un fichier ou de lancer une commande, c'est normal : il travaille dans votre dossier. Lisez ce qu'il propose, puis acceptez.
+> [!TIP]
+> Quand Claude demande l'autorisation de modifier un fichier, lisez ce qu'il propose, puis acceptez : il ne travaille que dans votre dossier.
 
 ## 3. Utiliser l'interface
 
-1. Ouvrez le fichier `index.html` du dossier avec **Google Chrome** ou **Microsoft Edge** (clic droit, puis « Ouvrir avec »). Firefox et Safari ne fonctionnent pas : ils ne peuvent pas enregistrer dans vos fichiers.
-2. Cliquez sur **Ouvrir** en haut, sélectionnez votre dossier `TIPE` et autorisez l'accès.
+1. Ouvrez le fichier `index.html` du dossier avec **Chrome** ou **Edge** (clic droit, puis « Ouvrir avec »).
+2. Cliquez sur **Ouvrir** en haut, choisissez votre dossier `TIPE` et autorisez l'accès.
 
-Vous y trouverez les onglets **Sujet**, **MCOT / DOT**, **Expériences** (protocole à cocher, valeurs relevées, photos), **Viewer** (pour lire vos PDF) et **Calendrier** (dates SCEI). Tout est enregistré dans votre dossier, rien n'est envoyé en ligne.
+Vous y trouverez les onglets **Sujet**, **MCOT / DOT**, **Expériences** (protocole à cocher, valeurs relevées, photos), **Viewer** (vos PDF) et **Calendrier** (dates SCEI). Tout est enregistré dans votre dossier.
 
-**À savoir :** si Claude modifie quelque chose pendant que l'interface est ouverte, cliquez sur **Changer** en haut de l'interface et sélectionnez à nouveau votre dossier pour voir ses changements. Claude vous le rappellera.
+> [!WARNING]
+> Firefox et Safari ne fonctionnent pas : ils ne savent pas enregistrer dans vos fichiers.
+
+> [!IMPORTANT]
+> Si Claude a modifié quelque chose pendant que l'interface était ouverte, cliquez sur **Changer** et choisissez à nouveau votre dossier pour voir ses changements. Claude vous le rappellera.
 
 ## 4. La présentation en PDF
 
-Claude rédige la présentation en LaTeX et la transforme en PDF pour vous. Il faut pour cela que LaTeX soit installé sur votre ordinateur. Si ce n'est pas le cas, demandez-lui :
+Claude rédige la présentation et la transforme en PDF. Elle apparaît dans le dossier (`presentation.pdf`) et dans l'onglet **Viewer** de l'interface.
 
-> Est-ce que LaTeX est installé ? Sinon, guide-moi pour l'installer.
-
-Le PDF apparaît à la racine du dossier (`presentation.pdf`) et s'affiche aussi dans l'onglet **Viewer** de l'interface.
+> [!NOTE]
+> Il faut pour cela que LaTeX soit installé. Au besoin, demandez : « Est-ce que LaTeX est installé ? Sinon, guide-moi pour l'installer. »
 
 ## 5. Recevoir les nouvelles versions
 
-Le dossier modèle s'améliore au fil de l'année. Pour récupérer les nouveautés sans rien perdre de votre travail, dites simplement à Claude : **« Mets à jour mon dossier TIPE. »**
+Le modèle s'améliore au fil de l'année. Pour récupérer les nouveautés sans rien perdre de votre travail, dites simplement à Claude :
+
+> **« Mets à jour mon dossier TIPE. »**
 
 <details>
 <summary>Vous aviez déjà commencé votre TIPE dans un autre dossier ?</summary>
 
-Ouvrez ce dossier-là dans l'onglet **Code** de Claude et collez-lui ce message. Claude le rattache au modèle sans rien effacer (il fait d'abord une sauvegarde et vous montre son plan). Ensuite, « Mets à jour mon dossier TIPE » fonctionnera aussi.
+Ouvrez ce dossier-là dans l'onglet **Code** de Claude et collez ce message. Claude fait d'abord une sauvegarde et vous montre son plan, puis rattache votre dossier au modèle sans rien effacer. Ensuite, « Mets à jour mon dossier TIPE » fonctionnera aussi.
 
 ```text
 Turn my TIPE folder (this one) into a local clone of https://github.com/github-MaxCE/TIPE_template, so I can pull updates directly into it. Nothing is ever pushed.
@@ -86,26 +92,39 @@ Turn my TIPE folder (this one) into a local clone of https://github.com/github-M
 
 </details>
 
-## 6. Ce qu'il faut garder en tête
+## 6. À garder en tête
 
-- **Le TIPE reste votre travail.** Claude explique, relit, vérifie et met en forme, mais il ne doit jamais inventer de mesures, de résultats ou de sources à votre place. Le jury vous interrogera sur tout.
-- **Les textes officiels font foi.** En cas de doute sur une règle (SCEI, Bulletin officiel), vérifiez la notice officielle de l'année.
-- **Rien n'est publié.** Votre dossier reste sur votre ordinateur.
+> [!CAUTION]
+> **Le TIPE reste votre travail.** Claude explique, relit, vérifie et met en forme, mais il ne doit jamais inventer de mesures, de résultats ou de sources à votre place. Le jury vous interrogera sur tout.
+
+> [!IMPORTANT]
+> **Les textes officiels font foi.** En cas de doute sur une règle, vérifiez la notice SCEI de l'année ou le Bulletin officiel.
+
+> [!NOTE]
+> **Rien n'est publié.** Votre dossier reste sur votre ordinateur.
 
 ## 7. Partager une amélioration
 
-Vous avez amélioré un outil du dossier (l'interface, une consigne pour Claude…) et ça marche ? Dites à Claude : **« Partage cette amélioration avec le modèle. »** Il prépare un fichier zip à envoyer à la personne qui vous a donné ce dossier (ou une pull request si vous avez un compte GitHub). Votre travail de TIPE n'est jamais partagé.
+Vous avez amélioré un outil du dossier (l'interface, une consigne pour Claude…) et ça marche ? Dites à Claude :
+
+> **« Partage cette amélioration avec le modèle. »**
+
+Il prépare un fichier zip à envoyer à la personne qui vous a donné ce dossier (ou une pull request si vous avez un compte GitHub). Votre travail de TIPE, lui, n'est jamais partagé.
 
 ## 8. Avec un autre assistant
 
-Le dossier est écrit pour Claude, mais ses consignes servent aussi à d'autres assistants capables de travailler dans un dossier de votre ordinateur. Tout ce guide reste valable : remplacez simplement « Claude » par votre assistant, et collez-lui les mêmes messages.
+Le dossier est écrit pour Claude, mais d'autres assistants capables de travailler dans un dossier de votre ordinateur savent aussi lire ses consignes. Tout ce guide reste valable : remplacez « Claude » par votre assistant et collez-lui les mêmes messages.
 
-- **Antigravity** (Google, avec Gemini) : si vous avez un abonnement **Google AI Pro payant**. L'offre gratuite pour les étudiants ne suffit pas pour un travail régulier. Installez Antigravity, ouvrez votre dossier `TIPE` comme espace de travail, et parlez à l'agent. Il lit `GEMINI.md`, qui le renvoie aux consignes du dossier.
+- **Antigravity** (Google, avec Gemini) : installez Antigravity et ouvrez votre dossier `TIPE` comme espace de travail. Il lit `GEMINI.md`, qui le renvoie aux consignes du dossier.
 - **Codex** (OpenAI, avec un abonnement ChatGPT) : ouvrez votre dossier `TIPE` dans Codex. Il lit directement `AGENTS.md`, les consignes communes à tous les assistants.
 
-Si un assistant semble ignorer les consignes (il invente la structure de la présentation, ne connaît pas le calendrier…), dites-lui au début : **« Lis d'abord AGENTS.md. »**
+> [!WARNING]
+> Pour Antigravity, il faut un abonnement **Google AI Pro payant** : l'offre gratuite pour les étudiants ne suffit pas pour un travail régulier.
 
-Vous pouvez changer d'assistant en cours d'année, ou en utiliser plusieurs : tout votre travail est dans le dossier, pas dans l'assistant.
+> [!TIP]
+> Si un assistant semble ignorer les consignes (il invente la structure de la présentation, ne connaît pas le calendrier…), dites-lui d'abord : « Lis AGENTS.md. »
+>
+> Vous pouvez aussi changer d'assistant en cours d'année, ou en utiliser plusieurs : votre travail est dans le dossier, pas dans l'assistant.
 
 ---
 
