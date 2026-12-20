@@ -5,6 +5,8 @@ Un dossier prêt à l'emploi pour mener son TIPE en CPGE (pensé pour la filièr
 - **une interface** dans le navigateur, pour remplir sa MCOT et son DOT, tenir le journal de ses expériences et suivre le calendrier SCEI ;
 - **Claude**, qui connaît déjà les consignes officielles du TIPE, les programmes de maths et de physique-chimie, et la façon dont ce dossier est rangé.
 
+**Pourquoi un dossier plutôt qu'une conversation ?** Votre travail est dans le dossier, pas dans l'assistant. Plus besoin de remonter d'anciens messages pour retrouver une idée, une mesure ou une version de votre MCOT : tout est rangé dans des fichiers, et Claude repart de là à chaque nouvelle conversation, sans que vous ayez à tout réexpliquer.
+
 > [!NOTE]
 > Pas besoin de savoir programmer ni d'utiliser un terminal : vous parlez à Claude, il s'occupe du reste.
 > Vous utilisez plutôt Gemini ou ChatGPT ? Voir [Avec un autre assistant](#8-avec-un-autre-assistant).
