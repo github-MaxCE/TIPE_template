@@ -5,7 +5,7 @@ Un dossier prêt à l'emploi pour mener son TIPE en CPGE (pensé pour la filièr
 - **une interface** à ouvrir dans le navigateur, pour remplir sa MCOT et son DOT, tenir le journal de ses expériences et suivre le calendrier SCEI ;
 - **Claude**, qui connaît déjà les consignes officielles du TIPE, les programmes de maths et de physique-chimie, et la façon dont ce dossier est rangé.
 
-Pas besoin de savoir programmer ni d'utiliser un terminal.
+Pas besoin de savoir programmer ni d'utiliser un terminal. Vous utilisez plutôt Gemini ou ChatGPT ? Voir [Avec un autre assistant](#8-avec-un-autre-assistant).
 
 ---
 
@@ -96,6 +96,17 @@ Turn my TIPE folder (this one) into a local clone of https://github.com/github-M
 
 Vous avez amélioré un outil du dossier (l'interface, une consigne pour Claude…) et ça marche ? Dites à Claude : **« Partage cette amélioration avec le modèle. »** Il prépare un fichier zip à envoyer à la personne qui vous a donné ce dossier (ou une pull request si vous avez un compte GitHub). Votre travail de TIPE n'est jamais partagé.
 
+## 8. Avec un autre assistant
+
+Le dossier est écrit pour Claude, mais ses consignes servent aussi à d'autres assistants capables de travailler dans un dossier de votre ordinateur. Tout ce guide reste valable : remplacez simplement « Claude » par votre assistant, et collez-lui les mêmes messages.
+
+- **Antigravity** (Google, avec Gemini) : si vous avez un abonnement **Google AI Pro payant**. L'offre gratuite pour les étudiants ne suffit pas pour un travail régulier. Installez Antigravity, ouvrez votre dossier `TIPE` comme espace de travail, et parlez à l'agent. Il lit `GEMINI.md`, qui le renvoie aux consignes du dossier.
+- **Codex** (OpenAI, avec un abonnement ChatGPT) : ouvrez votre dossier `TIPE` dans Codex. Il lit directement `AGENTS.md`, les consignes communes à tous les assistants.
+
+Si un assistant semble ignorer les consignes (il invente la structure de la présentation, ne connaît pas le calendrier…), dites-lui au début : **« Lis d'abord AGENTS.md. »**
+
+Vous pouvez changer d'assistant en cours d'année, ou en utiliser plusieurs : tout votre travail est dans le dossier, pas dans l'assistant.
+
 ---
 
 <details>
@@ -113,7 +124,7 @@ Vous avez amélioré un outil du dossier (l'interface, une consigne pour Claude�
 | `tex/` | MCOT et DOT ; la présentation y est créée par l'agent à la demande |
 | `experiences/`, `notes/`, `figures/`, `code/` | travaux de l'élève |
 
-D'autres agents que Claude fonctionnent aussi (Gemini CLI, etc.) : lancez-les à la racine ; s'ils ne lisent pas `AGENTS.md`, indiquez-leur ce fichier. Compilation manuelle : `latexmk -pdf tex/presentation.tex` depuis la racine.
+Autres agents (Antigravity, Gemini CLI, Codex…) : lancés à la racine, ils lisent `AGENTS.md` directement ou via `GEMINI.md` ; sinon, indiquez-leur ce fichier. Compilation manuelle : `latexmk -pdf tex/presentation.tex` depuis la racine.
 
 ### Changer d'année
 **Thème, année, dates et idées de sujets** : `.claude/THEME.md` seulement. L'interface lit son en-tête à l'ouverture du dossier.
