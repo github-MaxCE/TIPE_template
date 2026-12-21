@@ -23,13 +23,17 @@ Un dossier prêt à l'emploi pour mener son TIPE en CPGE (pensé pour la filièr
 ```text
 Installe dans ce dossier (vide) le modèle de TIPE https://github.com/github-MaxCE/TIPE_template :
 1. Si git n'est pas installé, guide-moi pas à pas pour l'installer.
-2. Clone le dépôt directement dans ce dossier (git clone <url> .), puis désactive l'envoi : git remote set-url --push origin DISABLED. Rien ne doit jamais être envoyé en ligne.
-3. Ajoute à la fin de CLAUDE.md : « Pour mettre à jour : committer mes changements, puis git pull. En cas de conflit, garder mon contenu et prendre les changements d'outils du modèle. Ne jamais pousser. » et committe.
-4. Vérifie que .claude/THEME.md correspond à l'année en cours, puis présente-moi le dossier en quelques lignes simples.
+2. Clone le dépôt directement dans ce dossier (git clone <url> .), puis désactive l'envoi : git remote set-url --push origin DISABLED.
+3. Lis l'année scolaire dans l'en-tête de .claude/THEME.md. Si ce n'est pas l'année scolaire en cours, signale-moi l'écart et arrête-toi là : ne lance plus aucune commande et ne modifie aucun fichier.
+4. Sinon, ajoute à la fin de CLAUDE.md : « Pour mettre à jour : committer mes changements, puis git pull. En cas de conflit, garder mon contenu et prendre les changements d'outils du modèle. Ne jamais pousser. » et committe.
+5. Présente-moi le dossier en quelques lignes simples.
 ```
 
+> [!WARNING]
+> L'onglet **Code** demande un abonnement Claude payant (Pro ou supérieur). Il n'existe pas avec l'offre gratuite.
+
 > [!TIP]
-> Claude va demander l'autorisation de lancer quelques commandes : c'est normal, acceptez.
+> Pendant l'installation, Claude demande l'autorisation de lancer quelques commandes : c'est normal, acceptez. Ensuite, le dossier l'autorise d'avance à modifier vos fichiers et à lancer les commandes courantes (compiler, mettre à jour) : il ne vous demandera que pour le reste.
 
 > [!IMPORTANT]
 > Un dossier = un TIPE. Gardez-le au même endroit toute l'année : tout votre travail est dedans.
@@ -49,7 +53,10 @@ Quelques idées pour commencer :
 - « Est-ce que la transformée de Fourier est au programme de MP ? »
 
 > [!TIP]
-> Quand Claude demande l'autorisation de modifier un fichier, lisez ce qu'il propose, puis acceptez : il ne travaille que dans votre dossier.
+> Si Claude demande une autorisation, c'est pour une action inhabituelle : lisez ce qu'il propose avant d'accepter.
+
+> [!NOTE]
+> Claude tient un **journal de bord** dans `notes/journal_de_bord.md` : une ligne par séance, avec ce que vous avez fait et ce qu'il a fait. Il vous sert d'aide-mémoire, et ne finit dans aucun document rendu.
 
 ## 3. Utiliser l'interface
 
@@ -61,8 +68,8 @@ Vous y trouverez les onglets **Sujet**, **MCOT / DOT**, **Expériences** (protoc
 > [!WARNING]
 > Firefox et Safari ne fonctionnent pas : ils ne savent pas enregistrer dans vos fichiers.
 
-> [!IMPORTANT]
-> Si Claude a modifié quelque chose pendant que l'interface était ouverte, cliquez sur **Changer** et choisissez à nouveau votre dossier pour voir ses changements. Claude vous le rappellera.
+> [!NOTE]
+> Si Claude modifie vos fichiers pendant que l'interface est ouverte, elle se met à jour toute seule en quelques secondes, dès que vous avez fini de saisir.
 
 ## 4. La présentation en PDF
 
@@ -102,9 +109,6 @@ Turn my TIPE folder (this one) into a local clone of https://github.com/github-M
 > [!IMPORTANT]
 > **Les textes officiels font foi.** En cas de doute sur une règle, vérifiez la notice SCEI de l'année ou le Bulletin officiel.
 
-> [!NOTE]
-> **Rien n'est publié.** Votre dossier reste sur votre ordinateur.
-
 ## 7. Partager une amélioration
 
 Vous avez amélioré un outil du dossier (l'interface, une consigne pour Claude…) et ça marche ? Dites à Claude :
@@ -141,8 +145,10 @@ Le dossier est écrit pour Claude, mais d'autres assistants capables de travaill
 | `.claude/THEME.md` | thème et dates de l'année |
 | `.claude/methodologie_tipe.md` | guide du TIPE |
 | `.claude/rules/` | schémas JSON, repères MCOT/DOT et présentation |
+| `.claude/settings.json` | autorisations données d'avance à Claude Code (modifications du dossier, compilation, git sauf `push`) |
 | `.claude/skills/` | procédures (compiler, expérience, contrôle MCOT, source, contribution) et programmes de maths et physique-chimie |
 | `tex/` | MCOT et DOT ; la présentation y est créée par l'agent à la demande |
+| `workspace.json`, `tex/*.json`, `notes/*.txt` | données de l'élève, **absentes du modèle** : créées par l'interface à la première ouverture, pour que les mises à jour ne touchent jamais au travail des élèves |
 | `experiences/`, `notes/`, `figures/`, `code/` | travaux de l'élève |
 
 Autres agents (Antigravity, Gemini CLI, Codex…) : lancés à la racine, ils lisent `AGENTS.md` directement ou via `GEMINI.md` ; sinon, indiquez-leur ce fichier. Compilation manuelle : `latexmk -pdf tex/presentation.tex` depuis la racine.

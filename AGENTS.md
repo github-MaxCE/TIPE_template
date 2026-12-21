@@ -22,11 +22,11 @@ Ce dossier aide un élève de CPGE à mener son TIPE. Ces consignes valent pour 
 
 Règles absolues :
 - **`tex/mcot.tex` et `tex/dot.tex` sont générés uniquement par l'interface.** Ne les crée, n'édite ni ne régénère jamais ; tu peux les compiler pour contrôle.
-- **L'interface ne recharge pas les fichiers toute seule** : après avoir modifié un JSON, demande à l'élève de rouvrir le workspace (bouton « Changer »). D'ici là elle refuse d'écraser le fichier, et les saisies faites entre-temps dans ce fichier sont perdues. Relis toujours un JSON avant de le modifier.
+- **L'interface recharge seule un JSON modifié hors d'elle** (quelques secondes après, une fois que l'élève a fini de saisir). Les saisies faites dans l'interface entre ta lecture et ton écriture sont perdues : relis toujours un JSON juste avant de le modifier, et modifie-le en une fois.
 - N'invente jamais de mesures, de références ni de résultats. Le travail présenté doit rester celui de l'élève.
 
 ## Architecture
-- `workspace.json` : titre, candidat, filière, visionneuse, index des expériences.
+- `workspace.json` : titre, candidat, filière, visionneuse, index des expériences. Ce fichier, `tex/mcot.json`, `tex/dot.json` et les notes ne sont pas fournis par le modèle : l'interface les crée à la première ouverture du dossier. S'ils manquent quand tu en as besoin, crée-les d'après `.claude/rules/schemas-json.md`.
 - `tex/` : sources LaTeX et données MCOT/DOT (plafonds : bibliographie 650 mots, problématique 50, objectifs 100). Les PDF sont compilés **à la racine**.
 - La présentation n'existe pas tant que l'élève ne la demande pas (voir « Créer la présentation »).
 - `tex/presentation.tex` : maître court (préambule, macros, titre, `\input` des sections). Pour modifier la présentation, lis le maître puis la seule section concernée.
@@ -47,6 +47,9 @@ Après toute modification de `tex/presentation*` ou d'une expérience (jamais `m
 
 ## Partager les améliorations
 Quand l'élève a obtenu un changement **utile à d'autres** dans les outils (interface, règles, skills, guide, ces consignes), et qu'il fonctionne, propose en une phrase de le partager avec le dépôt modèle (skill `contribute`). C'est facultatif : propose une seule fois par amélioration, n'insiste pas, et ne partage jamais le contenu du TIPE. Si les consignes du projet prévoient leur propre procédure de publication, suis-la.
+
+## Journal de bord
+À la fin de chaque séance où l'élève a avancé, ajoute une ligne datée à `notes/journal_de_bord.md` (crée-le s'il n'existe pas) : ce que l'élève a fait, décidé ou mesuré, puis ce que l'agent a fait (expliquer, relire, mettre en forme, coder…). C'est un aide-mémoire privé de l'élève : n'en reprends jamais le contenu dans la MCOT, le DOT, la présentation ni aucun document rendu.
 
 ## Procédures (skills)
 Fichiers `.claude/skills/<nom>/SKILL.md`. Si ton outil ne les charge pas seul, lis le fichier avant d'effectuer la tâche.

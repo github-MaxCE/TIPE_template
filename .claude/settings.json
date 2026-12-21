@@ -1,0 +1,53 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git pull *)",
+      "Bash(git fetch *)",
+      "Bash(git merge *)",
+      "Bash(git stash *)",
+      "Bash(git restore *)",
+      "Bash(latexmk *)",
+      "Bash(pdflatex *)",
+      "Bash(lualatex *)",
+      "Bash(xelatex *)",
+      "Bash(biber *)",
+      "Bash(bibtex *)",
+      "Bash(pdftoppm *)",
+      "Bash(python code/*)",
+      "Bash(python3 code/*)",
+      "Bash(py code/*)",
+      "PowerShell(git status *)",
+      "PowerShell(git diff *)",
+      "PowerShell(git log *)",
+      "PowerShell(git show *)",
+      "PowerShell(git add *)",
+      "PowerShell(git commit *)",
+      "PowerShell(git pull *)",
+      "PowerShell(git fetch *)",
+      "PowerShell(git merge *)",
+      "PowerShell(git stash *)",
+      "PowerShell(git restore *)",
+      "PowerShell(latexmk *)",
+      "PowerShell(pdflatex *)",
+      "PowerShell(lualatex *)",
+      "PowerShell(xelatex *)",
+      "PowerShell(biber *)",
+      "PowerShell(bibtex *)",
+      "PowerShell(pdftoppm *)",
+      "PowerShell(python code/*)",
+      "PowerShell(python3 code/*)",
+      "PowerShell(py code/*)"
+    ],
+    "deny": [
+      "Bash(git push *)",
+      "PowerShell(git push *)"
+    ]
+  }
+}

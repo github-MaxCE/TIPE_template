@@ -94,7 +94,7 @@ async function exportMcotTex() {
   if (!dirHandle) { toast('Ouvrez d\'abord un workspace', 'warn'); return; }
   const v = sceiValidation();
   if (!(await confirmNonConforming(v.B, 'mcot.tex'))) return;
-  if (!(await saveWorkspaceIndex())) { toast('Export annulé : rouvrez le workspace', 'warn'); return; }   // tex/mcot.json d'abord : le .tex vient du même état
+  if (!(await saveWorkspaceIndex())) { toast('Export annulé : fichier modifié hors de l\'interface, réessayez après son rechargement', 'warn'); return; }   // tex/mcot.json d'abord : le .tex vient du même état
   await writeWorkspaceFile('tex/mcot.tex', buildMcotTex());
   ws.mcotStatus.lastExport = new Date().toISOString(); markDirty();
   toast(v.B.length ? 'mcot.tex exporté (brouillon)' : 'mcot.tex exporté — conforme SCEI', v.B.length ? 'warn' : 'ok');
@@ -103,7 +103,7 @@ async function exportDotTex(silent = false) {
   if (!dirHandle) { if (!silent) toast('Ouvrez d\'abord un workspace', 'warn'); return; }
   const v = dotValidation();
   if (!silent && !(await confirmNonConforming(v.DB, 'dot.tex'))) return;
-  if (!(await saveWorkspaceIndex())) { if (!silent) toast('Export annulé : rouvrez le workspace', 'warn'); return; }   // tex/dot.json d'abord
+  if (!(await saveWorkspaceIndex())) { if (!silent) toast('Export annulé : fichier modifié hors de l\'interface, réessayez après son rechargement', 'warn'); return; }   // tex/dot.json d'abord
   await writeWorkspaceFile('tex/dot.tex', buildDotTex());
   if (!silent) toast(v.DB.length ? 'dot.tex exporté (brouillon)' : 'dot.tex exporté — conforme SCEI', v.DB.length ? 'warn' : 'ok');
 }

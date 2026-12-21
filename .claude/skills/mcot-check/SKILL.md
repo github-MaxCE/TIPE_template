@@ -12,4 +12,4 @@ Lis `tex/mcot.json` (et `tex/dot.json` pour le DOT). Ne lis pas `index.html`.
 3. **Cohérence** : problématique ↔ objectifs ↔ bibliographie ↔ sources ↔ ancrage au thème (`.claude/THEME.md`), puis jalons (dates croissantes sans chevauchement, un livrable et un critère par jalon).
 4. Pour un point non conforme, propose une reformulation prête à coller et demande confirmation avant de modifier les textes. Seule `wordCounts` se met à jour sans demander.
 
-Ne touche pas à `tex/mcot.tex` / `tex/dot.tex`. Dis s'il faut rouvrir le workspace (si un JSON a changé) puis ré-exporter.
+Ne touche pas à `tex/mcot.tex` / `tex/dot.tex`. Si un JSON a changé, dis à l'élève de ré-exporter depuis l'interface (elle recharge le JSON seule).

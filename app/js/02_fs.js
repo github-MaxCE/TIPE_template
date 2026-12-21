@@ -121,7 +121,15 @@ async function loadThemeFile() {
   if (!t.theme) toast(`${THEME_FILE} absent ou incomplet : thème et calendrier non renseignés`, 'warn');
   applyTheme(t);
 }
-async function mountWorkspace() {
+let mounting = null;   // montage en cours : le watcher l'attend
+function mountWorkspace(quiet = false) {   // quiet : rechargement automatique, on garde l'expérience affichée
+  if (quiet && mounting) return mounting;   // un rechargement se fond dans le montage en cours ; un nouveau dossier attend son tour
+  const run = (mounting || Promise.resolve()).catch(() => {}).then(() => mountWorkspaceNow(quiet))
+    .finally(() => { if (mounting === run) mounting = null; });
+  return mounting = run;
+}
+async function mountWorkspaceNow(quiet) {
+  const prevExp = quiet ? currentExpId : null;
   jsonCache.clear(); blockedJson.clear(); diskSeen.clear(); staleJson.clear();
   indexSavePending = false;   // les JSON du disque remplacent le modèle en mémoire
   if (!pendingTextSaves.size) { dirty = false; updateDirtyUI(); }
@@ -133,9 +141,46 @@ async function mountWorkspace() {
   renderAll();
   await refreshPdfList();
   await loadNotes();
-  if (ws.experiencesIndex.length) await selectExperience(ws.experiencesIndex[0].id); else renderExpEditor();
-  toast(`Workspace « ${dirHandle.name} » monté`, 'ok');
+  const exp = ws.experiencesIndex.find(e => e.id === prevExp) || ws.experiencesIndex[0];
+  if (exp) await selectExperience(exp.id); else renderExpEditor();
+  if (!quiet) toast(`Workspace « ${dirHandle.name} » monté`, 'ok');
 }
+/* Rechargement automatique : un JSON modifié hors de l'interface (agent, git) est relu dans les 3 s.
+   On attend que l'élève ait fini de saisir ; ses saisies en attente sont enregistrées avant
+   (sauf dans le fichier modifié lui-même, protégé par writeJsonIfChanged). */
+let lastInputAt = 0, reloadNotified = false;
+document.addEventListener('input', () => { lastInputAt = Date.now(); }, true);
+async function jsonChangedOnDisk() {
+  for (const p of [WS_JSON, MCOT_JSON, DOT_JSON]) {
+    if (blockedJson.has(p) || !diskSeen.has(p)) continue;
+    let raw; try { raw = await readWorkspaceFile(p); } catch { continue; }
+    if (raw !== diskSeen.get(p)) return p;
+  }
+  return null;
+}
+async function watchJson() {
+  if (mounting) return;
+  await saveChain;   // jamais pendant une sauvegarde : le fichier serait déjà écrit, diskSeen pas encore à jour
+  let p = await jsonChangedOnDisk();
+  if (p) { await saveChain; p = await jsonChangedOnDisk(); }   // revérifie si une sauvegarde a démarré entre-temps
+  if (!p) { reloadNotified = false; return; }
+  const typing = document.activeElement?.matches?.('input, textarea, select') && Date.now() - lastInputAt < 20000;
+  if (typing || $('#modalRoot').childElementCount) {
+    if (!reloadNotified) { reloadNotified = true; toast(`${p} a été modifié hors de l'interface : rechargement dès que vous aurez fini de saisir`, 'info', 6000); }
+    return;
+  }
+  await flushTextSaves();
+  if (indexSavePending) await saveWorkspaceIndex();
+  reloadNotified = false;
+  await mountWorkspace(true);
+  toast('Fichiers modifiés hors de l\'interface : rechargés', 'ok');
+}
+let watching = false;
+setInterval(async () => {
+  if (!dirHandle || document.hidden || watching) return;
+  watching = true;
+  try { await watchJson(); } catch (e) { console.warn('watchJson', e); } finally { watching = false; }
+}, 3000);
 /* Storage layout:
    - workspace.json : global config (title, student, experiences index, viewer, notes file)
    - tex/mcot.json : MCOT data (positionnement, keywords, preliminary sources, annotated sources, texts, status)
@@ -166,7 +211,7 @@ async function writeJsonIfChanged(path, model) {
   let disk = null;
   try { disk = await readWorkspaceFile(path); } catch { /* fichier absent : à créer */ }
   if (disk !== null && disk !== diskSeen.get(path)) {
-    if (!staleJson.has(path)) toast(`${path} a été modifié hors de l'interface : il n'est pas écrasé. Rouvrez le workspace (« Changer ») pour le recharger ; vos saisies non enregistrées dans ce fichier seront perdues, copiez-les avant.`, 'danger', 15000);
+    if (!staleJson.has(path)) toast(`${path} a été modifié hors de l'interface : il n'est pas écrasé et sera rechargé dans quelques secondes ; vos dernières saisies dans ce fichier seront perdues, copiez-les si besoin.`, 'danger', 15000);
     staleJson.add(path);
     return false;
   }
@@ -218,7 +263,8 @@ function migrateSceiSchema(m) {
 }
 
 async function loadWorkspaceIndex() {
-  const [wsRes, mcotRes, dotRes] = await Promise.all([readJsonFile(WS_JSON), readJsonFile(MCOT_JSON), readJsonFile(DOT_JSON)]);
+  // Lecture dans la file des sauvegardes : aucune sauvegarde de l'ancien modèle entre la lecture et le remplacement de `ws`
+  const [wsRes, mcotRes, dotRes] = await (saveChain = saveChain.then(() => Promise.all([readJsonFile(WS_JSON), readJsonFile(MCOT_JSON), readJsonFile(DOT_JSON)])));
   // Legacy workspace.json may still embed MCOT/DOT fields: deepMerge picks them up as the migration source.
   ws = deepMerge(DEFAULT_WS(), wsRes.data || {});
   delete ws.mcotFiles;
