@@ -134,7 +134,7 @@ Le dossier est écrit pour Claude, mais d'autres assistants capables de travaill
 > [!TIP]
 > Si un assistant semble ignorer les consignes (il invente la structure de la présentation, ne connaît pas le calendrier…), dites-lui d'abord : « Lis AGENTS.md. »
 >
-> Vous pouvez aussi changer d'assistant en cours d'année, ou en utiliser plusieurs : votre travail est dans le dossier, pas dans l'assistant.
+> Vous pouvez aussi changer d'assistant en cours d'année : votre travail est dans le dossier, pas dans l'assistant.
 
 ---
 
