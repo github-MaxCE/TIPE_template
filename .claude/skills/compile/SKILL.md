@@ -15,5 +15,6 @@ Cible : le fichier demandé (par défaut `tex/presentation.tex`).
 ## Procédure
 1. Si la cible est un fragment (sans `\documentclass`, cas des `experiences/*.tex`), crée une enveloppe temporaire hors du projet : préambule `article` (utf8, T1, french, amsmath, siunitx, graphicx, tikz, `\graphicspath` vers `experiences/`) et `\input{<chemin absolu du fragment>}`, puis compile l'enveloppe.
 2. **Depuis la racine du projet, sans `-cd`** : `latexmk -pdf -interaction=nonstopmode <fichier.tex>`. Le PDF atterrit à la racine ; les chemins relatifs (`figures/…`) restent valides.
+   Pour un document de `dossiers/<theme>/`, ajoute `-outdir=dossiers/<theme>` (le PDF reste à côté de sa source), ici et pour `latexmk -c`.
 3. Succès : confirme le PDF, puis `latexmk -c <fichier.tex>` (jamais `-C`, qui supprimerait le PDF que la visionneuse surveille). Supprime l'enveloppe temporaire.
 4. Échec : lis le `.log`, corrige si tu en as le droit, réessaie. Si l'échec persiste, rapporte l'erreur telle quelle. Si pdflatex échoue à écrire dans le dossier (erreur `fflush`, antivirus ou synchronisation), compile avec `-outdir` vers un dossier temporaire puis copie le PDF à la racine.

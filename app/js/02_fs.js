@@ -42,6 +42,14 @@ async function listFiles(dirPath, ext) {
   for await (const [name, handle] of dir.entries()) if (handle.kind === 'file' && (!ext || name.toLowerCase().endsWith(ext))) out.push(name);
   return out.sort();
 }
+async function listDirs(dirPath) {
+  if (!dirHandle) return [];
+  let dir = dirHandle;
+  try { for (const p of dirPath.split('/')) dir = await dir.getDirectoryHandle(p); } catch { return []; }
+  const out = [];
+  for await (const [name, handle] of dir.entries()) if (handle.kind === 'directory') out.push(name);
+  return out.sort();
+}
 async function ensureFolders() {
   for (const d of ['tex', 'experiences', 'notes']) await dirHandle.getDirectoryHandle(d, { create: true });
   for (const f of DEFAULT_NOTES) if (!(await fileExists(f))) await writeWorkspaceFile(f, '');

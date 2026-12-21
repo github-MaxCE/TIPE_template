@@ -9,7 +9,7 @@ Toujours **facultatif** : l'élève peut refuser à toute étape. Rien n'est env
 
 ## Ce qui peut être partagé
 Uniquement des outils : `index.html`, `app/`, `AGENTS.md`, `GEMINI.md`, `README.md`, `.claude/rules/`, `.claude/skills/`, `.claude/methodologie_tipe.md`, `.claude/THEME.md` (mise à jour d'année).
-**Jamais** : `workspace.json`, `tex/`, `experiences/`, `notes/`, `figures/`, `code/`, `CLAUDE.md`, ni aucune autre donnée du TIPE.
+**Jamais** : `workspace.json`, `tex/`, `experiences/`, `notes/`, `dossiers/`, `figures/`, `code/`, `CLAUDE.md`, ni aucune autre donnée du TIPE.
 
 ## Préparer (les deux voies)
 1. Dis à l'élève quels fichiers tu veux partager et ce que le changement apporte.

@@ -17,11 +17,12 @@ function clearPdfPages() {
   pdfRecs = [];
   $('#pdfPages').replaceChildren();
 }
-/* Tous les PDF du workspace : racine puis sous-dossiers (notes/, experiences/, tex/, figures/). Chemins relatifs, ex. « notes/plan.pdf ». */
+/* Tous les PDF du workspace : racine puis sous-dossiers (notes/, experiences/, tex/, figures/, dossiers/<theme>/). Chemins relatifs, ex. « notes/plan.pdf ». */
 const PDF_DIRS = ['', 'notes', 'experiences', 'tex', 'figures'];
 async function listAllPdfs() {
   const out = [];
-  for (const d of PDF_DIRS) for (const f of await listFiles(d, '.pdf')) out.push(d ? d + '/' + f : f);
+  const dirs = [...PDF_DIRS, ...(await listDirs('dossiers')).map(d => 'dossiers/' + d)];
+  for (const d of dirs) for (const f of await listFiles(d, '.pdf')) out.push(d ? d + '/' + f : f);
   return out;
 }
 async function pdfFileHandle(path) { const { dir, name } = await getDirFor(path, false); return dir.getFileHandle(name); }

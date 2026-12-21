@@ -32,8 +32,25 @@ Règles absolues :
 - `tex/presentation.tex` : maître court (préambule, macros, titre, `\input` des sections). Pour modifier la présentation, lis le maître puis la seule section concernée.
 - **Découpage** : aucune diapo dans le maître, hormis le titre. Dès qu'une section dépasse environ 150 lignes ou 4 diapos, scinde-la en fichiers `NN_slug.tex` (suffixe `b`, `c` pour intercaler sans renuméroter), ajoute les `\input` au maître avec un commentaire listant les diapos de chacun, puis recompile.
 - `experiences/exp_XX_<slug>.tex` : journaux d'expérience (fragments sans préambule).
-- `notes/` : notes en texte brut (présentation, retours des professeurs). `figures/` : figures et données. `code/` : programmes (à joindre en annexe de la présentation).
+- `notes/` : quelques textes courts. `dossiers/<theme>/` : un dossier par travail plus long (montage, étude…). `figures/` : figures et données. `code/` : programmes (à joindre en annexe de la présentation).
 - `.claude/rules/` : règles chargées selon les fichiers touchés. À lire avant : `schemas-json.md` (toute écriture JSON), `mcot_dot_blueprint.md` (MCOT/DOT), `tipe_blueprint.md` (structurer la présentation), `app-ui.md` (interface).
+
+## Ranger le dossier
+L'élève ne doit jamais être submergé de fichiers : c'est à toi de tenir le dossier rangé, sans qu'il ait à y penser.
+
+| Contenu | Place |
+|---|---|
+| Ce qui reste à faire, échéances, questions ouvertes | `notes/feuille_de_route.txt`, **seul endroit** pour l'état du projet |
+| Idées, retours des professeurs, journal | `notes/` : textes courts, 6 fichiers au plus |
+| Document long, montage, étude | `dossiers/<theme>/` : sources et PDF côte à côte, `photos/`, `genere/` pour les sorties de scripts |
+| Mesures et photos d'une expérience | `experiences/` |
+
+- **Avant de créer un fichier**, cherche celui qui peut l'accueillir. Une explication ou un résumé se donne dans la conversation, pas dans un fichier, sauf demande.
+- **Une information = un seul endroit** ; ailleurs, un renvoi.
+- **Pas de `_v2`, `_final` ni de copie** : modifie le fichier, git garde les anciennes versions.
+- **Pas de dossier pour un seul fichier**, ni de fichier hors de ces places. Brouillons et essais : hors du projet.
+- **À la fin d'une tâche**, supprime tes fichiers temporaires et indique à l'élève le seul fichier à ouvrir, s'il y en a un.
+- Si `notes/` dépasse 6 fichiers, ou si tu vois des doublons ou des documents périmés, propose une fois la skill `ranger`. Ne déplace ni ne supprime les fichiers de l'élève sans son accord.
 
 ## Créer la présentation
 Aucun squelette n'est fourni. **La structure par défaut vient uniquement de `.claude/rules/tipe_blueprint.md`** (analyse des présentations publiées sur cpge-paradise) : ne la calque sur aucune autre présentation et n'y ajoute pas tes préférences.
@@ -58,5 +75,6 @@ Fichiers `.claude/skills/<nom>/SKILL.md`. Si ton outil ne les charge pas seul, l
 - `gen-exp-latex` : rédiger le LaTeX d'une expérience.
 - `mcot-check` : contrôler MCOT et DOT.
 - `source` : ajouter une référence.
+- `ranger` : ranger le dossier (doublons, fichiers périmés, notes en désordre).
 - `contribute` : partager une amélioration d'outil (pull request ou zip).
 - `programme-maths`, `programme-physique` : programmes officiels.

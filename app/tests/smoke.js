@@ -45,6 +45,10 @@
     ok(tree['workspace.json'] && tree.tex?.['mcot.json'] && tree.tex?.['dot.json'], 'JSON créés à la première ouverture');
     ok(tree.notes && 'presentation_notes.txt' in tree.notes, 'notes créées à la première ouverture');
 
+    tree.dossiers = { montage: { 'plan.pdf': file('x'), photos: {} } };
+    ok((await listAllPdfs()).includes('dossiers/montage/plan.pdf'), 'visionneuse : PDF de dossiers/<theme>/ listés');
+    delete tree.dossiers;
+
     // Un agent ajoute une expérience avec des étapes : l'interface doit recharger seule
     const w = JSON.parse(tree['workspace.json'].text);
     w.experiencesIndex = [{ id: 'exp_01', title: 'Test', date: '2026-01-01', status: 'in_progress', file: 'experiences/exp_01_test.tex', objective: '', apparatus: '', varIndep: '', varDep: '', uncertainty: '', attachments: [], todos: [],

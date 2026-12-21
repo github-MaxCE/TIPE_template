@@ -50,6 +50,7 @@ Quelques idées pour commencer :
 - « Relis ma MCOT et dis-moi ce qui ne va pas avant le dépôt sur SCEI. »
 - « Ajoute cette source à ma bibliographie : … »
 - « Crée ma présentation à partir de ce que j'ai fait. »
+- « Range mon dossier, je ne m'y retrouve plus. »
 - « Est-ce que la transformée de Fourier est au programme de MP ? »
 
 > [!TIP]
@@ -57,6 +58,9 @@ Quelques idées pour commencer :
 
 > [!NOTE]
 > Claude tient un **journal de bord** dans `notes/journal_de_bord.md` : une ligne par séance, avec ce que vous avez fait et ce qu'il a fait. Il vous sert d'aide-mémoire, et ne finit dans aucun document rendu.
+
+> [!TIP]
+> **Vous n'avez pas à ranger.** Claude place chaque chose au bon endroit et évite les fichiers inutiles. Au quotidien, deux endroits suffisent : l'interface (`index.html`) et `notes/feuille_de_route.txt`, qui dit ce qu'il reste à faire.
 
 ## 3. Utiliser l'interface
 
@@ -94,7 +98,7 @@ Turn my TIPE folder (this one) into a local clone of https://github.com/github-M
 
 1. Back up the folder, then explore it. Don't assume any file exists. Show me your plan and wait for my approval.
 2. Set up git here on top of origin/main without overwriting my files (e.g. git init -b main, add the remote, fetch, git reset origin/main), then restore the template files I don't have. Disable pushing: git remote set-url --push origin DISABLED.
-3. Fit my content into the template's structure. Update CLAUDE.md and any other file as needed, keeping my own instructions and content. Put long topic details in notes/.
+3. Fit my content into the template's structure. Update CLAUDE.md and any other file as needed, keeping my own instructions and content. Put short notes in notes/ and longer topic documents in dossiers/<topic>/.
 4. Commit locally, and check nothing is missing compared with the backup.
 5. Add to CLAUDE.md: "To update: commit my changes, then git pull. On conflicts, keep my content and take the template's tool changes. Never push."
 ```
@@ -146,10 +150,10 @@ Le dossier est écrit pour Claude, mais d'autres assistants capables de travaill
 | `.claude/methodologie_tipe.md` | guide du TIPE |
 | `.claude/rules/` | schémas JSON, repères MCOT/DOT et présentation |
 | `.claude/settings.json` | autorisations données d'avance à Claude Code (modifications du dossier, compilation, git sauf `push`) |
-| `.claude/skills/` | procédures (compiler, expérience, contrôle MCOT, source, contribution) et programmes de maths et physique-chimie |
+| `.claude/skills/` | procédures (compiler, expérience, contrôle MCOT, source, rangement, contribution) et programmes de maths et physique-chimie |
 | `tex/` | MCOT et DOT ; la présentation y est créée par l'agent à la demande |
 | `workspace.json`, `tex/*.json`, `notes/*.txt` | données de l'élève, **absentes du modèle** : créées par l'interface à la première ouverture, pour que les mises à jour ne touchent jamais au travail des élèves |
-| `experiences/`, `notes/`, `figures/`, `code/` | travaux de l'élève |
+| `experiences/`, `notes/`, `dossiers/`, `figures/`, `code/` | travaux de l'élève (`dossiers/<theme>/` : un dossier par travail long) |
 
 Autres agents (Antigravity, Gemini CLI, Codex…) : lancés à la racine, ils lisent `AGENTS.md` directement ou via `GEMINI.md` ; sinon, indiquez-leur ce fichier. Compilation manuelle : `latexmk -pdf tex/presentation.tex` depuis la racine.
 
