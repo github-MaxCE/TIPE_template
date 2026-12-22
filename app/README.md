@@ -19,6 +19,7 @@ Point d'entrée de toute modification de l'interface : lis cette carte, puis **u
 | `js/12_calendar.js` | Calendrier SCEI | `CAL_STEPS`, `CAL_INFO`, `renderCalendar`, `calSet`, `bindCalendar` | onglet `calendrier` |
 | `js/13_render.js` | Orchestration du rendu | `refreshDerived`, `renderGroup`, `renderAll`, `bindGlobal` | boutons globaux |
 | `js/14_tutorial_boot.js` | Tutoriel + démarrage | `TUTORIAL_STEPS`, `openQuickTutorial`, `boot()` (appelé en dernière ligne) | — |
+| `capture_experiences.png` | Capture de l'onglet Expériences affichée dans le `README.md` de la racine (exemple fictif) ; à refaire si l'onglet change nettement | — | — |
 | `tests/smoke.py`, `tests/smoke.js` | Test headless (voir « Tester ») ; jamais chargés par `index.html` | `fakeDir` (dossier simulé), `waitFor` | — |
 
 ## Thème de l'année

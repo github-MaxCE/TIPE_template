@@ -67,13 +67,27 @@ Quelques idées pour commencer :
 1. Ouvrez le fichier `index.html` du dossier avec **Chrome** ou **Edge** (clic droit, puis « Ouvrir avec »).
 2. Cliquez sur **Ouvrir** en haut, choisissez votre dossier `TIPE` et autorisez l'accès.
 
-Vous y trouverez les onglets **Sujet**, **MCOT / DOT**, **Expériences** (protocole à cocher, valeurs relevées, photos), **Viewer** (vos PDF) et **Calendrier** (dates SCEI). Tout est enregistré dans votre dossier.
+Vous y trouverez les onglets **Sujet**, **MCOT / DOT**, **Expériences** (voir ci-dessous), **Viewer** (vos PDF) et **Calendrier** (dates SCEI). Tout est enregistré dans votre dossier.
 
 > [!WARNING]
 > Firefox et Safari ne fonctionnent pas : ils ne savent pas enregistrer dans vos fichiers.
 
 > [!NOTE]
 > Si Claude modifie vos fichiers pendant que l'interface est ouverte, elle se met à jour toute seule en quelques secondes, dès que vous avez fini de saisir.
+
+### L'onglet Expériences : votre protocole pendant la manip
+
+Demandez une expérience à Claude (« Je veux mesurer … Crée-la avec un protocole étape par étape. ») : elle apparaît dans l'onglet, prête à suivre.
+
+- **Étapes à cocher** : chacune se déplie pour montrer le détail, le résultat attendu et les pièges à éviter.
+- **Mesures au bon endroit** : une case par grandeur, avec son unité, et un espace pour vos remarques.
+- **Photos du montage** : glissez-les dans l'étape, ou collez-les avec `Ctrl+V`.
+
+Claude peut ensuite relire vos mesures et vos remarques pour vous aider à les exploiter. La vue **Journal** contient le compte rendu en LaTeX.
+
+<img src="app/capture_experiences.png" width="750" alt="Onglet Expériences : étapes cochées, étape dépliée avec sous-étapes, résultat attendu et cases de mesure">
+
+*Exemple fictif : période d'un pendule simple.*
 
 ## 4. La présentation en PDF
 
