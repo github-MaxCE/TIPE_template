@@ -15,6 +15,9 @@ Un dossier prêt à l'emploi pour mener son TIPE en CPGE (pensé pour la filièr
 
 ## 1. Installer le dossier
 
+> [!NOTE]
+> Pas d'ordinateur ? Voir [Depuis une tablette](#9-depuis-une-tablette-sans-ordinateur).
+
 1. Installez l'application **Claude** pour ordinateur depuis [claude.ai/download](https://claude.ai/download) et connectez-vous.
 2. Créez un dossier vide, par exemple `TIPE` dans `Documents`.
 3. Dans Claude, ouvrez l'onglet **Code** et choisissez ce dossier.
@@ -150,6 +153,36 @@ Le dossier est écrit pour Claude, mais d'autres assistants capables de travaill
 >
 > Vous pouvez aussi changer d'assistant en cours d'année, ou en utiliser plusieurs : votre travail est dans le dossier, pas dans l'assistant.
 
+## 9. Depuis une tablette, sans ordinateur
+
+Tout peut se faire en parlant à Claude : MCOT, DOT, expériences, présentation. Seule l'interface (`index.html`) demande un ordinateur ; ici, Claude pose les questions, remplit les fichiers et vous envoie les PDF dans la conversation.
+
+**Il vous faut** un abonnement Claude payant (Pro ou supérieur), un compte [GitHub](https://github.com/signup) gratuit et une connexion internet.
+
+1. **Copiez le modèle dans un dépôt privé.** Connecté à GitHub, ouvrez [github.com/new/import](https://github.com/new/import). Indiquez l'adresse `https://github.com/github-MaxCE/TIPE_template`, choisissez un nom (par exemple `mon-tipe`) et cochez **Private**.
+2. **Ouvrez-le dans Claude.** Dans l'onglet **Code** ([claude.ai/code](https://claude.ai/code) ou l'application), connectez GitHub si on vous le demande, autorisez l'accès à ce dépôt et choisissez-le.
+3. **Collez ce message** :
+
+```text
+Prépare ce dépôt pour mon TIPE. Je travaille depuis une tablette, sans ordinateur :
+1. Vérifie que ce dépôt est à moi et qu'il est privé. Sinon, arrête-toi et explique-moi quoi faire.
+2. Lis l'année scolaire dans l'en-tête de .claude/THEME.md. Si ce n'est pas l'année scolaire en cours, signale-moi l'écart et arrête-toi là.
+3. Crée les fichiers de départ : python app/export_tex.py --init
+4. Ajoute à la fin de CLAUDE.md : « Je travaille depuis une tablette. J'autorise Claude à pousser vers ce dépôt et à fusionner son travail dans main à la fin de chaque tâche. Ne jamais pousser vers le modèle github-MaxCE/TIPE_template. »
+5. Committe, pousse et fusionne dans main, puis présente-moi en quelques lignes simples ce que tu peux faire pour moi.
+```
+
+> [!CAUTION]
+> N'utilisez pas le bouton **Fork** de GitHub : la copie serait publique, et votre TIPE visible par tout le monde.
+
+> [!IMPORTANT]
+> Votre travail est dans le dépôt GitHub, pas dans la conversation. Avant de quitter une séance, demandez : « Est-ce que tout est enregistré dans main ? »
+
+> [!TIP]
+> **Pendant une manip**, dites « Guide-moi étape par étape pour l'expérience 1 » : Claude donne les étapes une par une et note les mesures que vous lui dictez.
+>
+> Si vous avez parfois un ordinateur, vous pouvez y cloner votre dépôt pour utiliser l'interface. Ne travaillez qu'à un endroit à la fois.
+
 ---
 
 <details>
@@ -158,13 +191,13 @@ Le dossier est écrit pour Claude, mais d'autres assistants capables de travaill
 ### Contenu du dossier
 | Élément | Rôle |
 |---|---|
-| `index.html` + `app/` | interface locale : sujet, MCOT, DOT, expériences, visionneuse PDF, calendrier SCEI |
+| `index.html` + `app/` | interface locale : sujet, MCOT, DOT, expériences, visionneuse PDF, calendrier SCEI ; `app/export_tex.py` génère MCOT et DOT sans l'ouvrir |
 | `AGENTS.md` (+ `CLAUDE.md`, `GEMINI.md`) | consignes pour les agents |
 | `.claude/THEME.md` | thème et dates de l'année |
 | `.claude/methodologie_tipe.md` | guide du TIPE |
 | `.claude/rules/` | schémas JSON, repères MCOT/DOT et présentation |
-| `.claude/settings.json` | autorisations données d'avance à Claude Code (modifications du dossier, compilation, git sauf `push`) |
-| `.claude/skills/` | procédures (compiler, expérience, contrôle MCOT, source, rangement, contribution) et programmes de maths et physique-chimie |
+| `.claude/settings.json` | autorisations données d'avance à Claude Code (modifications du dossier, compilation, git sauf `push`, qui n'est pas autorisé d'avance) |
+| `.claude/skills/` | procédures (compiler, expérience, contrôle MCOT, source, rangement, mise à jour, contribution) et programmes de maths et physique-chimie |
 | `tex/` | MCOT et DOT ; la présentation y est créée par l'agent à la demande |
 | `workspace.json`, `tex/*.json`, `notes/*.txt` | données de l'élève, **absentes du modèle** : créées par l'interface à la première ouverture, pour que les mises à jour ne touchent jamais au travail des élèves |
 | `experiences/`, `notes/`, `dossiers/`, `figures/`, `code/` | travaux de l'élève (`dossiers/<theme>/` : un dossier par travail long) |

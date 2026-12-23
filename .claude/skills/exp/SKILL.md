@@ -14,3 +14,10 @@ Sujet de l'expérience : la demande de l'élève.
 4. Valide avec la skill `compile`.
 
 Ne touche à aucun fichier de `tex/`.
+
+## Séance guidée (l'élève n'a pas l'interface sous les yeux)
+Quand il fait la manip depuis une tablette ou un téléphone, la conversation remplace l'onglet Expériences :
+1. Donne **une étape à la fois** : `text`, les sous-étapes de `detail`, ce qui est attendu, les pièges, puis les grandeurs à relever avec leur unité.
+2. Il te dicte ses valeurs et ses remarques : recopie-les **telles quelles** dans `fields[].value` et `remark`, puis mets `done` et `doneAt` quand il dit que l'étape est finie. Relis-lui les valeurs notées. N'arrondis pas, ne convertis pas et ne complète jamais une valeur manquante. Si une valeur paraît anormale, signale-le et laisse-le décider.
+3. Photos : si elles te parviennent sous forme de fichiers, range-les dans `experiences/<id>_fichiers/` et ajoute leur chemin à `files` ; sinon, dis-le-lui.
+4. Committe et pousse **après chaque étape** : une séance interrompue ne doit pas perdre de mesures.

@@ -1,9 +1,40 @@
 /* app/js/05_tex.js — §7b buildMcotTex / buildDotTex, exports .tex, aperçu A4, Overleaf
    Script classique (pas de module) : portée globale partagée, chargé dans l'ordre par index.html. Carte : app/README.md */
 /* LaTeX generation */
+/* Symboles Unicode que pdfLaTeX ignore (dans le texte ou entre $...$), donc absents du PDF sans cela : buildMcotTex et buildDotTex déclarent dans
+   le préambule ceux que le texte utilise. « {} » évite un double indice : f₁₀. */
+const UNICODE_TEX = (() => {
+  const m = {
+    'α': '\\alpha', 'β': '\\beta', 'γ': '\\gamma', 'δ': '\\delta', 'ε': '\\varepsilon', 'ϵ': '\\epsilon', 'ζ': '\\zeta', 'η': '\\eta',
+    'θ': '\\theta', 'ϑ': '\\vartheta', 'ι': '\\iota', 'κ': '\\kappa', 'λ': '\\lambda', 'μ': '\\mu', 'ν': '\\nu', 'ξ': '\\xi', 'π': '\\pi',
+    'ρ': '\\rho', 'ς': '\\varsigma', 'σ': '\\sigma', 'τ': '\\tau', 'υ': '\\upsilon', 'φ': '\\varphi', 'ϕ': '\\phi', 'χ': '\\chi',
+    'ψ': '\\psi', 'ω': '\\omega', 'Γ': '\\Gamma', 'Δ': '\\Delta', '∆': '\\Delta', 'Θ': '\\Theta', 'Λ': '\\Lambda', 'Ξ': '\\Xi',
+    'Π': '\\Pi', 'Σ': '\\Sigma', 'Φ': '\\Phi', 'Ψ': '\\Psi', 'Ω': '\\Omega', '\u2126': '\\Omega',
+    '≈': '\\approx', '≃': '\\simeq', '≅': '\\cong', '∼': '\\sim', '≡': '\\equiv', '≠': '\\neq', '≤': '\\leq', '≥': '\\geq',
+    '⩽': '\\leqslant', '⩾': '\\geqslant', '≲': '\\lesssim', '≳': '\\gtrsim', '≪': '\\ll', '≫': '\\gg', '∝': '\\propto', '∞': '\\infty',
+    '±': '\\pm', '×': '\\times', '·': '\\cdot', '°': '{}^\\circ', '¹': '{}^1', '²': '{}^2', '³': '{}^3',
+    '−': '-', '∓': '\\mp', '⋅': '\\cdot', '∙': '\\cdot', '∘': '\\circ', '√': '\\surd', '∂': '\\partial', '∇': '\\nabla', '∫': '\\int',
+    '∑': '\\sum', '∏': '\\prod', '∈': '\\in', '∉': '\\notin', '⊂': '\\subset', '∪': '\\cup', '∩': '\\cap', '∅': '\\emptyset',
+    '∀': '\\forall', '∃': '\\exists', '∧': '\\wedge', '⊥': '\\perp', '∥': '\\parallel', '‖': '\\Vert', '⟨': '\\langle', '⟩': '\\rangle',
+    '→': '\\rightarrow', '←': '\\leftarrow', '↔': '\\leftrightarrow', '↦': '\\mapsto', '⇒': '\\Rightarrow', '⇔': '\\Leftrightarrow',
+    'ℓ': '\\ell', 'ℏ': '\\hbar', 'ℝ': '\\mathbb{R}', 'ℂ': '\\mathbb{C}', 'ℕ': '\\mathbb{N}', 'ℤ': '\\mathbb{Z}', 'ℚ': '\\mathbb{Q}',
+    '′': "{}'", '″': "{}''", '⁺': '{}^+', '⁻': '{}^-', 'ⁿ': '{}^n', 'ⁱ': '{}^i', '₊': '{}_+', '₋': '{}_-',
+    'ₐ': '{}_a', 'ₑ': '{}_e', 'ₘ': '{}_m', 'ₙ': '{}_n', 'ₓ': '{}_x', 'ᵢ': '{}_i'
+  };
+  [...'⁰⁴⁵⁶⁷⁸⁹'].forEach((c, i) => { m[c] = `{}^${[0, 4, 5, 6, 7, 8, 9][i]}`; });
+  [...'₀₁₂₃₄₅₆₇₈₉'].forEach((c, i) => { m[c] = `{}_${i}`; });
+  for (const c in m) m[c] = `\\ensuremath{${m[c]}}`;
+  return Object.assign(m, { 'µ': '\\ifmmode\\mu\\else\\textmu\\fi', '\u202f': '\\,', '\u2009': '\\,', '\u2011': '\\mbox{-}' });
+})();
+/* Insère les déclarations utiles juste avant \begin{document}. */
+function withUnicode(tex) {
+  const decl = [...new Set(tex)].filter(c => c in UNICODE_TEX)
+    .map(c => `\\DeclareUnicodeCharacter{${c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}}{${UNICODE_TEX[c]}}\n`).join('');
+  return tex.replace('\\begin{document}', () => decl + '\\begin{document}');
+}
 function texEscape(s) {
   // escape outside $...$ math segments only
-  return String(s ?? '').split('$').map((seg, i) => i % 2 ? '$' + seg + '$' : seg.replace(/\\(?![a-zA-Z])/g, '\\textbackslash{}').replace(/([&%#_])/g, '\\$1').replace(/~/g, '\\textasciitilde{}')).join('');
+  return String(s ?? '').split('$').map((seg, i) => i % 2 ? '$' + seg + '$' : seg.replace(/\\(?![a-zA-Z])/g, '\\textbackslash{}').replace(/([&%#_])/g, '\\$1').replace(/~/g, '\\textasciitilde{}').replace(/\^/g, '\\textasciicircum{}')).join('');
 }
 function paras(s) { return texEscape(s).trim().split(/\n{2,}/).join('\n\n'); }
 function buildMcotTex() {
@@ -15,7 +46,7 @@ function buildMcotTex() {
   const pos = m.positionnement.filter(posValid);
   const kwRows = [0, 1, 2, 3, 4].map(i => `  ${i + 1} & ${texEscape(m.keywords.fr[i] || '---')} & ${texEscape(m.keywords.en[i] || '---')} \\\\`).join('\n');
   const wc = k => countWords(m.texts[k]);
-  return `% mcot.tex — généré par TIPE Workspace le ${nowStamp()}
+  return withUnicode(`% mcot.tex — généré par TIPE Workspace le ${nowStamp()}
 % Les données source sont dans tex/mcot.json ; fichier généré par l'interface, ne pas l'éditer à la main.
 ${draft}\\documentclass[11pt,a4paper]{article}
 \\usepackage[utf8]{inputenc}
@@ -58,7 +89,7 @@ ${paras(m.texts.objectifs) || '\\emph{À rédiger (100 mots max).}'}
 ${refs ? '\\begin{itemize}[leftmargin=2.2em]\n' + refs + '\n\\end{itemize}' : '\\emph{Entre 2 et 10 références attendues.}'}
 ${m.groupe?.actif ? `\n\\section*{Liste des membres du groupe}\n${texEscape(m.groupe.membres.join(', ')) || '\\emph{À compléter.}'}\n` : ''}
 \\end{document}
-`;
+`);
 }
 /* dot.tex exports the SCEI DOT only ([n] : [période] : texte); internal planning (dotMilestones) is never exported */
 function buildDotTex() {
@@ -66,13 +97,14 @@ function buildDotTex() {
   const v = dotValidation();
   const draft = v.DB.length ? `% BROUILLON — non conforme au standard SCEI :\n${v.DB.map(x => '%   - ' + x.msg).join('\n')}\n` : '';
   const list = d.map((j, i) => `  \\item[{[${i + 1}]}] \\textbf{[${texEscape(j.periode || '?')}]} : ${texEscape(j.texte)}`).join('\n');
-  return `% dot.tex — généré par TIPE Workspace le ${nowStamp()}
+  return withUnicode(`% dot.tex — généré par TIPE Workspace le ${nowStamp()}
 % Source : tex/dot.json (dotScei). Le planning interne (dotMilestones) n'est jamais exporté.
 ${draft}\\documentclass[11pt,a4paper]{article}
 \\usepackage[utf8]{inputenc}
 \\usepackage[T1]{fontenc}
 \\usepackage[french]{babel}
 \\usepackage[margin=2cm]{geometry}
+\\usepackage{amsmath,amssymb}
 \\usepackage{enumitem}
 \\title{\\textbf{DOT — Déroulé Opérationnel du TIPE}\\\\\\large ${texEscape(ws.title || '')}}
 \\author{${texEscape(ws.student || 'Candidat')}}
@@ -83,7 +115,7 @@ ${draft}\\documentclass[11pt,a4paper]{article}
 ${list ? '\\begin{itemize}[leftmargin=2.2em, itemsep=4pt]\n' + list + '\n\\end{itemize}' : '\\emph{4 à 8 faits marquants attendus.}'}
 
 \\end{document}
-`;
+`);
 }
 async function confirmNonConforming(issues, what) {
   if (!issues.length) return true;

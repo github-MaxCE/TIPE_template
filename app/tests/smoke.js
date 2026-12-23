@@ -80,6 +80,12 @@
     const reloaded = await waitFor(() => ws.title === 'Titre externe');
     ok(reloaded, 'rechargement une fois la saisie finie');
     ok(currentExpId === 'exp_01', 'l\'expérience affichée est conservée');
+
+    // Exports : les symboles inconnus de pdfLaTeX sont déclarés, les autres non
+    texts.objectifs = 'Mesurer α ≈ 1 à f₁₀, soit 10^2 Hz';
+    const mcot = buildMcotTex();
+    ok(['03B1', '2248', '2081', '2080'].every(c => mcot.includes(`\\DeclareUnicodeCharacter{${c}}`)) && !mcot.includes('{03B2}'), 'mcot.tex : symboles Unicode déclarés');
+    ok(mcot.includes('10\\textasciicircum{}2'), 'mcot.tex : « ^ » hors formule échappé');
   } catch (e) { errs.push('scénario : ' + (e.stack || e)); }
   ok(!errs.length, 'aucune erreur JavaScript' + (errs.length ? ' : ' + errs.join(' | ') : ''));
   document.body.append(Object.assign(document.createElement('pre'), { id: 'smoke-result', textContent: R.join('\n') }));

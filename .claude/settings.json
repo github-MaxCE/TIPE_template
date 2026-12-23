@@ -21,6 +21,9 @@
       "Bash(biber *)",
       "Bash(bibtex *)",
       "Bash(pdftoppm *)",
+      "Bash(python app/export_tex.py*)",
+      "Bash(python3 app/export_tex.py*)",
+      "Bash(py app/export_tex.py*)",
       "Bash(python code/*)",
       "Bash(python3 code/*)",
       "Bash(py code/*)",
@@ -43,13 +46,12 @@
       "PowerShell(biber *)",
       "PowerShell(bibtex *)",
       "PowerShell(pdftoppm *)",
+      "PowerShell(python app/export_tex.py*)",
+      "PowerShell(python3 app/export_tex.py*)",
+      "PowerShell(py app/export_tex.py*)",
       "PowerShell(python code/*)",
       "PowerShell(python3 code/*)",
       "PowerShell(py code/*)"
-    ],
-    "deny": [
-      "Bash(git push *)",
-      "PowerShell(git push *)"
     ]
   }
 }

@@ -10,7 +10,12 @@ Cible : le fichier demandé (par défaut `tex/presentation.tex`).
 ## Propriété des fichiers
 - `tex/presentation.tex` (maître), `tex/presentation/*.tex` (sections) et `experiences/*.tex` : fichiers de **l'agent**, tu peux les corriger.
 - Les sections sont des fragments inclus par le maître : **compile toujours `tex/presentation.tex`**. En cas d'erreur, lis le maître puis seulement la section en cause (le log donne le fichier et la ligne).
-- `tex/mcot.tex` et `tex/dot.tex` sont **générés par `index.html`** : tu peux les compiler pour vérifier, **jamais les éditer**. S'ils échouent, signale que le générateur (`app/js/05_tex.js`) ou la donnée (`tex/mcot.json`, `tex/dot.json`) est en cause.
+- `tex/mcot.tex` et `tex/dot.tex` sont **générés** par l'interface ou par `python app/export_tex.py` : tu peux les compiler, **jamais les éditer**. S'ils échouent, signale que le générateur (`app/js/05_tex.js`) ou la donnée (`tex/mcot.json`, `tex/dot.json`) est en cause.
+
+## LaTeX absent
+Si `latexmk` est introuvable :
+- dans une session cloud (`CLAUDE_CODE_REMOTE=true`), lance `bash .claude/skills/compile/install_latex.sh` (environ une minute, à refaire dans chaque nouvelle session) ;
+- sur l'ordinateur de l'élève, n'installe rien sans son accord : guide-le (MiKTeX ou TeX Live sous Windows, MacTeX sous macOS).
 
 ## Procédure
 1. Si la cible est un fragment (sans `\documentclass`, cas des `experiences/*.tex`), crée une enveloppe temporaire hors du projet : préambule `article` (utf8, T1, french, amsmath, siunitx, graphicx, tikz, `\graphicspath` vers `experiences/`) et `\input{<chemin absolu du fragment>}`, puis compile l'enveloppe.

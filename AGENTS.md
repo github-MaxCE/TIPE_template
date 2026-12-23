@@ -14,19 +14,19 @@ Ce dossier aide un élève de CPGE à mener son TIPE. Ces consignes valent pour 
 ## Répartition des rôles
 | Domaine | Responsable | Source de vérité | Sortie |
 |---|---|---|---|
-| MCOT | interface `index.html` (l'agent relit ou corrige le JSON sur demande) | `tex/mcot.json` | `tex/mcot.tex` |
-| DOT (`dotScei` exporté, `dotMilestones` planning interne) | interface | `tex/dot.json` | `tex/dot.tex` |
+| MCOT | interface `index.html`, ou l'agent sur demande (il modifie le JSON) | `tex/mcot.json` | `tex/mcot.tex` |
+| DOT (`dotScei` exporté, `dotMilestones` planning interne) | interface, ou l'agent sur demande | `tex/dot.json` | `tex/dot.tex` |
 | Expériences | agent (+ interface pour l'index) | `workspace.json` (`experiencesIndex`), `experiences/*.tex` | |
 | Présentation | agent | `tex/presentation.tex`, `tex/presentation/NN_*.tex` | `presentation.pdf` à la racine |
 | Configuration | interface | `workspace.json` | |
 
 Règles absolues :
-- **`tex/mcot.tex` et `tex/dot.tex` sont générés uniquement par l'interface.** Ne les crée, n'édite ni ne régénère jamais ; tu peux les compiler pour contrôle.
+- **`tex/mcot.tex` et `tex/dot.tex` sont générés, jamais écrits à la main** : par l'interface, ou par `python app/export_tex.py`, qui lance le même générateur sans l'ouvrir et liste les règles SCEI non respectées. Pour les corriger, modifie le JSON puis relance l'export ; tu peux ensuite les compiler.
 - **L'interface recharge seule un JSON modifié hors d'elle** (quelques secondes après, une fois que l'élève a fini de saisir). Les saisies faites dans l'interface entre ta lecture et ton écriture sont perdues : relis toujours un JSON juste avant de le modifier, et modifie-le en une fois.
 - N'invente jamais de mesures, de références ni de résultats. Le travail présenté doit rester celui de l'élève.
 
 ## Architecture
-- `workspace.json` : titre, candidat, filière, visionneuse, index des expériences. Ce fichier, `tex/mcot.json`, `tex/dot.json` et les notes ne sont pas fournis par le modèle : l'interface les crée à la première ouverture du dossier. S'ils manquent quand tu en as besoin, crée-les d'après `.claude/rules/schemas-json.md`.
+- `workspace.json` : titre, candidat, filière, visionneuse, index des expériences. Ce fichier, `tex/mcot.json`, `tex/dot.json` et les notes ne sont pas fournis par le modèle : l'interface les crée à la première ouverture du dossier. S'ils manquent quand tu en as besoin : `python app/export_tex.py --init` (à défaut, d'après `.claude/rules/schemas-json.md`).
 - `tex/` : sources LaTeX et données MCOT/DOT (plafonds : bibliographie 650 mots, problématique 50, objectifs 100). Les PDF sont compilés **à la racine**.
 - La présentation n'existe pas tant que l'élève ne la demande pas (voir « Créer la présentation »).
 - `tex/presentation.tex` : maître court (préambule, macros, titre, `\input` des sections). Pour modifier la présentation, lis le maître puis la seule section concernée.
@@ -62,6 +62,19 @@ Aucun squelette n'est fourni. **La structure par défaut vient uniquement de `.c
 ## Validation LaTeX
 Après toute modification de `tex/presentation*` ou d'une expérience (jamais `mcot.tex` / `dot.tex`) : `latexmk -pdf -interaction=nonstopmode <fichier.tex>` depuis la racine, sans `-cd` ; corrige jusqu'au succès ; nettoie avec `latexmk -c` (jamais `-C`). Détails : `.claude/skills/compile/SKILL.md`.
 
+## Git : à qui est le dépôt
+- **Le modèle `github-MaxCE/TIPE_template` n'appartient pas à l'élève : n'y pousse jamais.** Seule exception : son mainteneur, si le `CLAUDE.md` du projet le dit. Pour proposer une amélioration, passe par la skill `contribute` (copie séparée, sans contenu du TIPE).
+- Avant chaque `git push` depuis ce dossier, vérifie la destination avec `git remote get-url --push origin`. Ne pousse que vers un dépôt **de l'élève** et **privé** (`gh api repos/<compte>/<depot> --jq .private` doit donner `true`). Si c'est le modèle, un dépôt public ou un dépôt dont tu doutes, ne pousse pas et explique pourquoi. `DISABLED` signifie que le dossier reste sur l'ordinateur : c'est normal, ne le change pas sans demande.
+- Jamais de `--force`.
+
+## Session dans le cloud (tablette, téléphone, navigateur)
+Tu y es si la variable `CLAUDE_CODE_REMOTE` vaut `true`. L'élève ne voit que la conversation : ni le dossier, ni l'interface.
+- **Ce qui n'est pas poussé peut être perdu.** Au début, pars du dernier `main` du dépôt. À la fin de chaque tâche : committe, pousse, et fusionne dans `main` si l'élève l'a autorisé (dans `CLAUDE.md` ou la conversation) ; sinon, propose-le. En cas de conflit, montre-lui les deux versions s'il s'agit de son texte ou de ses mesures.
+- **Montre le résultat dans la conversation** : envoie le PDF compilé (ceux de la racine sont ignorés par git) et cite les passages modifiés. Ne lui demande jamais d'ouvrir `index.html` ni de lancer une commande.
+- **MCOT et DOT** : recueille ses réponses en quelques questions, une rubrique à la fois, écris le JSON, lance `python app/export_tex.py`, compile, envoie le PDF. Les idées et le texte restent les siens.
+- **Expérience** : suis « Séance guidée » dans la skill `exp`.
+- **LaTeX absent** : la skill `compile` l'installe.
+
 ## Partager les améliorations
 Quand l'élève a obtenu un changement **utile à d'autres** dans les outils (interface, règles, skills, guide, ces consignes), et qu'il fonctionne, propose en une phrase de le partager avec le dépôt modèle (skill `contribute`). C'est facultatif : propose une seule fois par amélioration, n'insiste pas, et ne partage jamais le contenu du TIPE. Si les consignes du projet prévoient leur propre procédure de publication, suis-la.
 
@@ -75,6 +88,7 @@ Fichiers `.claude/skills/<nom>/SKILL.md`. Si ton outil ne les charge pas seul, l
 - `gen-exp-latex` : rédiger le LaTeX d'une expérience.
 - `mcot-check` : contrôler MCOT et DOT.
 - `source` : ajouter une référence.
+- `mettre-a-jour` : récupérer la dernière version du modèle.
 - `ranger` : ranger le dossier (doublons, fichiers périmés, notes en désordre).
 - `contribute` : partager une amélioration d'outil (pull request ou zip).
 - `programme-maths`, `programme-physique` : programmes officiels.
