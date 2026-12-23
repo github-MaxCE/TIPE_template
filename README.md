@@ -160,14 +160,14 @@ Tout peut se faire en parlant à Claude : MCOT, DOT, expériences, présentation
 **Il vous faut** un abonnement Claude payant (Pro ou supérieur), un compte [GitHub](https://github.com/signup) gratuit et une connexion internet.
 
 1. **Copiez le modèle dans un dépôt privé.** Connecté à GitHub, ouvrez [github.com/new/import](https://github.com/new/import). Indiquez l'adresse `https://github.com/github-MaxCE/TIPE_template`, choisissez un nom (par exemple `mon-tipe`) et cochez **Private**.
-2. **Ouvrez-le dans Claude.** Dans l'onglet **Code** ([claude.ai/code](https://claude.ai/code) ou l'application), connectez GitHub si on vous le demande, autorisez l'accès à ce dépôt et choisissez-le.
+2. **Ouvrez-le dans Claude.** Dans l'onglet **Code** ([claude.ai/code](https://claude.ai/code) ou l'application), connectez GitHub si on vous le demande, autorisez l'accès à ce dépôt et choisissez-le. S'il n'apparaît pas dans la liste, donnez-y accès à l'application GitHub de Claude : [claude.ai/connect-github](https://claude.ai/connect-github).
 3. **Collez ce message** :
 
 ```text
 Prépare ce dépôt pour mon TIPE. Je travaille depuis une tablette, sans ordinateur :
 1. Vérifie que ce dépôt est à moi et qu'il est privé. Sinon, arrête-toi et explique-moi quoi faire.
 2. Lis l'année scolaire dans l'en-tête de .claude/THEME.md. Si ce n'est pas l'année scolaire en cours, signale-moi l'écart et arrête-toi là.
-3. Crée les fichiers de départ : python app/export_tex.py --init
+3. Crée les fichiers de départ : python app/export_tex.py --init, puis la feuille de route (notes/feuille_de_route.txt).
 4. Ajoute à la fin de CLAUDE.md : « Je travaille depuis une tablette. J'autorise Claude à pousser vers ce dépôt et à fusionner son travail dans main à la fin de chaque tâche. Ne jamais pousser vers le modèle github-MaxCE/TIPE_template. »
 5. Committe, pousse et fusionne dans main, puis présente-moi en quelques lignes simples ce que tu peux faire pour moi.
 ```
@@ -175,8 +175,15 @@ Prépare ce dépôt pour mon TIPE. Je travaille depuis une tablette, sans ordina
 > [!CAUTION]
 > N'utilisez pas le bouton **Fork** de GitHub : la copie serait publique, et votre TIPE visible par tout le monde.
 
-> [!IMPORTANT]
-> Votre travail est dans le dépôt GitHub, pas dans la conversation. Avant de quitter une séance, demandez : « Est-ce que tout est enregistré dans main ? »
+### Au quotidien
+Claude travaille sur un ordinateur provisoire, effacé après une période d'inactivité. **Votre travail est dans le dépôt GitHub, pas dans la conversation** : chaque nouvelle séance repart du dépôt, et Claude y relit où vous en êtes.
+
+- **Reprendre** : ouvrez une nouvelle séance sur votre dépôt et demandez « Où en est-on ? ».
+- **Une séance par sujet**, plutôt qu'une conversation sans fin : les longues conversations épuisent plus vite les limites de votre abonnement, partagées avec vos autres conversations.
+- **Une seule séance à la fois** : deux séances en parallèle peuvent se contredire.
+- **Avant de partir**, demandez : « Est-ce que tout est enregistré dans main ? »
+- **Pour déposer sur SCEI** : « Donne-moi ma MCOT rubrique par rubrique, à copier » ou « Prépare le PDF final de ma présentation » (gardé dans `rendus/`).
+- **Photos d'expérience** : envoyez-les dans la conversation. Si Claude ne peut pas les enregistrer, ajoutez-les depuis le site GitHub (**Add file > Upload files**).
 
 > [!TIP]
 > **Pendant une manip**, dites « Guide-moi étape par étape pour l'expérience 1 » : Claude donne les étapes une par une et note les mesures que vous lui dictez.
@@ -200,7 +207,7 @@ Prépare ce dépôt pour mon TIPE. Je travaille depuis une tablette, sans ordina
 | `.claude/skills/` | procédures (compiler, expérience, contrôle MCOT, source, rangement, mise à jour, contribution) et programmes de maths et physique-chimie |
 | `tex/` | MCOT et DOT ; la présentation y est créée par l'agent à la demande |
 | `workspace.json`, `tex/*.json`, `notes/*.txt` | données de l'élève, **absentes du modèle** : créées par l'interface à la première ouverture, pour que les mises à jour ne touchent jamais au travail des élèves |
-| `experiences/`, `notes/`, `dossiers/`, `figures/`, `code/` | travaux de l'élève (`dossiers/<theme>/` : un dossier par travail long) |
+| `experiences/`, `notes/`, `dossiers/`, `figures/`, `code/`, `rendus/` | travaux de l'élève (`dossiers/<theme>/` : un dossier par travail long ; `rendus/` : PDF à rendre) |
 
 Autres agents (Antigravity, Gemini CLI, Codex…) : lancés à la racine, ils lisent `AGENTS.md` directement ou via `GEMINI.md` ; sinon, indiquez-leur ce fichier. Compilation manuelle : `latexmk -pdf tex/presentation.tex` depuis la racine.
 

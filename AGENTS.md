@@ -11,6 +11,12 @@ Ce dossier aide un élève de CPGE à mener son TIPE. Ces consignes valent pour 
 - **Ne lis jamais `index.html` ni `app/`**, sauf demande de modification de l'interface. Dans ce cas : `app/README.md` (carte), puis uniquement le fichier concerné.
 - Pour les données du TIPE, ouvre seulement le JSON ou le `.tex` utile à la tâche.
 
+## Début de séance
+Une nouvelle conversation ne sait rien des précédentes : la mémoire du projet est dans ces fichiers.
+1. Avant de répondre à la première demande sur le TIPE, lis `notes/feuille_de_route.txt` et les 5 dernières lignes de `notes/journal_de_bord.md`. Dans le cloud, commence par la synchronisation (« Session dans le cloud »).
+2. Si l'élève demande où il en est, ou ouvre la séance sans demande précise, réponds en 3 lignes au plus : où on en est, prochaine échéance (`THEME.md`), prochaine action.
+3. Si la feuille de route manque, crée-la à partir de ce que tu constates dans le dossier et de ses réponses : « Fait », « À faire », « Questions ouvertes », sans recopier les dates de `THEME.md`. Mets-la à jour à chaque fin de tâche.
+
 ## Répartition des rôles
 | Domaine | Responsable | Source de vérité | Sortie |
 |---|---|---|---|
@@ -44,6 +50,7 @@ L'élève ne doit jamais être submergé de fichiers : c'est à toi de tenir le 
 | Idées, retours des professeurs, journal | `notes/` : textes courts, 6 fichiers au plus |
 | Document long, montage, étude | `dossiers/<theme>/` : sources et PDF côte à côte, `photos/`, `genere/` pour les sorties de scripts |
 | Mesures et photos d'une expérience | `experiences/` |
+| PDF prêts à rendre (`presentation.pdf`, `mcot.pdf`, `dot.pdf`) | `rendus/` : dernière version seulement |
 
 - **Avant de créer un fichier**, cherche celui qui peut l'accueillir. Une explication ou un résumé se donne dans la conversation, pas dans un fichier, sauf demande.
 - **Une information = un seul endroit** ; ailleurs, un renvoi.
@@ -69,11 +76,16 @@ Après toute modification de `tex/presentation*` ou d'une expérience (jamais `m
 
 ## Session dans le cloud (tablette, téléphone, navigateur)
 Tu y es si la variable `CLAUDE_CODE_REMOTE` vaut `true`. L'élève ne voit que la conversation : ni le dossier, ni l'interface.
-- **Ce qui n'est pas poussé peut être perdu.** Au début, pars du dernier `main` du dépôt. À la fin de chaque tâche : committe, pousse, et fusionne dans `main` si l'élève l'a autorisé (dans `CLAUDE.md` ou la conversation) ; sinon, propose-le. En cas de conflit, montre-lui les deux versions s'il s'agit de son texte ou de ses mesures.
-- **Montre le résultat dans la conversation** : envoie le PDF compilé (ceux de la racine sont ignorés par git) et cite les passages modifiés. Ne lui demande jamais d'ouvrir `index.html` ni de lancer une commande.
-- **MCOT et DOT** : recueille ses réponses en quelques questions, une rubrique à la fois, écris le JSON, lance `python app/export_tex.py`, compile, envoie le PDF. Les idées et le texte restent les siens.
+- **Synchronise au début, et de nouveau quand l'élève revient dans une ancienne conversation** (une autre séance a pu avancer entre-temps), avant toute modification :
+  1. committe ce qui traîne ; si `git rev-parse --is-shallow-repository` répond `true`, `git fetch --unshallow origin` ;
+  2. `git fetch origin '+refs/heads/*:refs/remotes/origin/*'`, puis `git merge --no-edit origin/main` ;
+  3. `git branch -r --no-merged origin/main` : une branche `claude/…` autre que la tienne contient du travail d'une séance passée, jamais fusionné. Dis à l'élève ce qu'elle contient (`git log --oneline origin/main..<branche>`) et propose de le récupérer ; ne le fusionne pas sans son accord, une autre séance est peut-être en cours.
+- **Ce qui n'est pas poussé peut être perdu.** À la fin de chaque tâche : committe, pousse, et fusionne dans `main` si l'élève l'a autorisé (dans `CLAUDE.md` ou la conversation) ; sinon, propose-le. En cas de conflit, montre-lui les deux versions s'il s'agit de son texte ou de ses mesures.
+- **Montre le résultat dans la conversation** : envoie le PDF compilé et cite les passages modifiés. Les PDF de la racine sont ignorés par git : quand une version est bonne à garder ou à déposer, copie-la dans `rendus/` et committe-la (pas à chaque compilation). Pour la présentation, vérifie alors les contraintes de `.claude/methodologie_tipe.md`, dont le poids maximal du fichier. Ne lui demande jamais d'ouvrir `index.html` ni de lancer une commande.
+- **MCOT et DOT** : recueille ses réponses en quelques questions, une rubrique à la fois, écris le JSON, lance `python app/export_tex.py`, compile, envoie le PDF. Les idées et le texte restent les siens. Pour la saisie sur SCEI, donne chaque rubrique en texte brut, dans un bloc séparé facile à copier, telle qu'elle est dans le JSON.
 - **Expérience** : suis « Séance guidée » dans la skill `exp`.
 - **LaTeX absent** : la skill `compile` l'installe.
+- **Une seule séance active à la fois** : `workspace.json` se fusionne mal. Quand le sujet change ou que la conversation devient longue, propose d'enregistrer puis d'ouvrir une nouvelle séance : elle consomme moins et reprend où vous en êtes.
 
 ## Partager les améliorations
 Quand l'élève a obtenu un changement **utile à d'autres** dans les outils (interface, règles, skills, guide, ces consignes), et qu'il fonctionne, propose en une phrase de le partager avec le dépôt modèle (skill `contribute`). C'est facultatif : propose une seule fois par amélioration, n'insiste pas, et ne partage jamais le contenu du TIPE. Si les consignes du projet prévoient leur propre procédure de publication, suis-la.

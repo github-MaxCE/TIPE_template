@@ -47,7 +47,9 @@
 
     tree.dossiers = { montage: { 'plan.pdf': file('x'), photos: {} } };
     ok((await listAllPdfs()).includes('dossiers/montage/plan.pdf'), 'visionneuse : PDF de dossiers/<theme>/ listés');
-    delete tree.dossiers;
+    tree.rendus = { 'presentation.pdf': file('x') };
+    ok((await listAllPdfs()).includes('rendus/presentation.pdf'), 'visionneuse : PDF de rendus/ listés');
+    delete tree.dossiers; delete tree.rendus;
 
     // Un agent ajoute une expérience avec des étapes : l'interface doit recharger seule
     const w = JSON.parse(tree['workspace.json'].text);

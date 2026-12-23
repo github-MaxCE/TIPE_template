@@ -18,7 +18,7 @@ function clearPdfPages() {
   $('#pdfPages').replaceChildren();
 }
 /* Tous les PDF du workspace : racine puis sous-dossiers (notes/, experiences/, tex/, figures/, dossiers/<theme>/). Chemins relatifs, ex. « notes/plan.pdf ». */
-const PDF_DIRS = ['', 'notes', 'experiences', 'tex', 'figures'];
+const PDF_DIRS = ['', 'rendus', 'notes', 'experiences', 'tex', 'figures'];
 async function listAllPdfs() {
   const out = [];
   const dirs = [...PDF_DIRS, ...(await listDirs('dossiers')).map(d => 'dossiers/' + d)];

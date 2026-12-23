@@ -12,7 +12,7 @@ Si le `CLAUDE.md` du projet décrit sa propre procédure, suis-la. Le modèle es
 3. `git fetch https://github.com/github-MaxCE/TIPE_template main`, puis `git log --oneline HEAD..FETCH_HEAD` : si la liste est vide, dis que tout est à jour et arrête-toi.
 4. `git merge --no-edit FETCH_HEAD`. Si git refuse (`unrelated histories`), le dépôt a été créé sans l'historique du modèle : relance **une fois** avec `--allow-unrelated-histories`.
 5. Conflits :
-   - **travail de l'élève** (`CLAUDE.md`, `workspace.json`, `tex/`, `experiences/`, `notes/`, `dossiers/`, `figures/`, `code/`) : garde sa version ;
+   - **travail de l'élève** (`CLAUDE.md`, `workspace.json`, `tex/`, `experiences/`, `notes/`, `dossiers/`, `figures/`, `code/`, `rendus/`) : garde sa version ;
    - **outils** (`index.html`, `app/`, `AGENTS.md`, `GEMINI.md`, `README.md`, `.claude/`) : prends celle du modèle. Si l'élève avait modifié l'outil, montre-lui ce qui serait perdu avant de choisir.
 6. Vérifie avec `git diff --stat ORIG_HEAD HEAD` qu'aucun fichier de l'élève n'a été supprimé ni modifié. Sinon, `git merge --abort` (avant le commit) ou explique le problème, sans rien pousser.
 7. Si `.claude/THEME.md` a changé d'année, signale-le : un TIPE en cours garde le thème de son année.

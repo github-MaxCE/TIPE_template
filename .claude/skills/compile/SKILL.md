@@ -14,7 +14,7 @@ Cible : le fichier demandé (par défaut `tex/presentation.tex`).
 
 ## LaTeX absent
 Si `latexmk` est introuvable :
-- dans une session cloud (`CLAUDE_CODE_REMOTE=true`), lance `bash .claude/skills/compile/install_latex.sh` (environ une minute, à refaire dans chaque nouvelle session) ;
+- dans une session cloud (`CLAUDE_CODE_REMOTE=true`), lance `bash .claude/skills/compile/install_latex.sh` (environ une minute, à refaire dans chaque nouvelle session ; si l'élève compile souvent, propose-lui un environnement cloud personnel dont le script de démarrage reprend le contenu de ce fichier) ;
 - sur l'ordinateur de l'élève, n'installe rien sans son accord : guide-le (MiKTeX ou TeX Live sous Windows, MacTeX sous macOS).
 
 ## Procédure

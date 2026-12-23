@@ -58,7 +58,7 @@ async function exportZip() {
     await writeWorkspaceFile('tex/mcot.tex', buildMcotTex()); await writeWorkspaceFile('tex/dot.tex', buildDotTex());
     const zip = new JSZip();
     for (const f of ['workspace.json', ws.viewer.pdfFile]) { try { const fh = await dirHandle.getFileHandle(f); zip.file(f, await (await fh.getFile()).arrayBuffer()); } catch { } }
-    for (const d of ['tex', 'experiences', 'notes', 'dossiers']) await addDirToZip(zip.folder(d), d);
+    for (const d of ['tex', 'experiences', 'notes', 'dossiers', 'rendus']) await addDirToZip(zip.folder(d), d);
     const blob = await zip.generateAsync({ type: 'blob' });
     const a = h('a', { href: URL.createObjectURL(blob), download: `TIPE_${slugify(ws.title) || 'workspace'}_${todayISO()}.zip` });
     document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
