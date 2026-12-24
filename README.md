@@ -155,13 +155,108 @@ Le dossier est écrit pour Claude, mais d'autres assistants capables de travaill
 
 ## 9. Depuis une tablette, sans ordinateur
 
-Tout peut se faire en parlant à Claude : MCOT, DOT, expériences, présentation. Seule l'interface (`index.html`) demande un ordinateur ; ici, Claude pose les questions, remplit les fichiers et vous envoie les PDF dans la conversation.
+Tout peut se faire en parlant à Claude, depuis une tablette ou un téléphone : MCOT, DOT, expériences, présentation. Seule l'interface (`index.html`) demande un ordinateur. Ici, c'est Claude qui pose les questions, remplit les fichiers et vous envoie les PDF dans la conversation.
 
-**Il vous faut** un abonnement Claude payant (Pro ou supérieur), un compte [GitHub](https://github.com/signup) gratuit et une connexion internet.
+La mise en place se fait **une seule fois**, en cinq étapes. Vous n'avez jamais utilisé GitHub ? C'est prévu : suivez les étapes dans l'ordre.
 
-1. **Copiez le modèle dans un dépôt privé.** Connecté à GitHub, ouvrez [github.com/new/import](https://github.com/new/import). Indiquez l'adresse `https://github.com/github-MaxCE/TIPE_template`, choisissez un nom (par exemple `mon-tipe`) et cochez **Private**.
-2. **Ouvrez-le dans Claude.** Dans l'onglet **Code** ([claude.ai/code](https://claude.ai/code) ou l'application), connectez GitHub si on vous le demande, autorisez l'accès à ce dépôt et choisissez-le. S'il n'apparaît pas dans la liste, donnez-y accès à l'application GitHub de Claude : [claude.ai/connect-github](https://claude.ai/connect-github).
-3. **Collez ce message** :
+1. [Créer un compte GitHub](#étape-1--créer-un-compte-github)
+2. [Créer votre dépôt privé](#étape-2--créer-votre-dépôt-privé)
+3. [Connecter GitHub à Claude](#étape-3--connecter-github-à-claude)
+4. [Ouvrir votre dépôt dans Claude](#étape-4--ouvrir-votre-dépôt-dans-claude)
+5. [Envoyer le premier message](#étape-5--envoyer-le-premier-message)
+
+### Avant de commencer
+
+**Il vous faut** une connexion internet, un abonnement Claude payant (Pro ou supérieur) et un compte GitHub gratuit.
+
+**À quoi sert GitHub ?** Sans ordinateur, votre dossier TIPE doit être rangé quelque part sur internet : ce sera sur GitHub. Claude y lit vos fichiers et y enregistre son travail.
+
+| Mot | Ce que c'est |
+|---|---|
+| **Dépôt** (*repository* ou *repo*) | votre dossier TIPE, rangé sur GitHub |
+| **Privé** (*private*) | visible par vous seul et par les personnes ou applications que vous autorisez |
+| **`main`** | la version de référence de votre dossier, celle dont repart chaque séance |
+| **Séance** (*session*) | une conversation avec Claude dans l'onglet **Code** |
+
+> [!TIP]
+> Faites les étapes 1 à 3 dans le navigateur de la tablette (Safari, Chrome…). GitHub est en anglais : les mots à repérer à l'écran sont en **gras**.
+
+### Étape 1 : créer un compte GitHub
+
+*Vous avez déjà un compte ? Connectez-vous et passez à l'étape 2.*
+
+1. Ouvrez [github.com/signup](https://github.com/signup).
+2. Inscrivez-vous avec une adresse e-mail, ou avec votre compte Google ou Apple.
+3. Confirmez votre adresse grâce à l'e-mail envoyé par GitHub.
+
+Choisissez un nom d'utilisateur neutre : il est public. L'offre gratuite suffit.
+
+Un problème ? Voir l'aide de GitHub : [Créer un compte](https://docs.github.com/fr/account-and-profile/how-tos/account-management/creating-an-account-on-github).
+
+### Étape 2 : créer votre dépôt privé
+
+Vous allez copier le modèle dans un dépôt à vous, que personne d'autre ne peut voir.
+
+1. Connecté à GitHub, ouvrez [github.com/new/import](https://github.com/new/import). Vous pouvez aussi y aller par le bouton **+** en haut à droite, puis **Import repository** :
+
+   <img src="app/capture_github_importer.png" width="400" alt="En haut à droite de GitHub : le bouton +, puis la ligne Import repository du menu">
+
+2. Remplissez la page ainsi :
+
+   | Sur la page | Ce qu'il faut mettre |
+   |---|---|
+   | Adresse du dépôt à copier (**URL**) | `https://github.com/github-MaxCE/TIPE_template` |
+   | Identifiants demandés pour cette adresse | rien, laissez vide |
+   | **Owner** | votre nom d'utilisateur |
+   | **Repository name** | un nom simple, par exemple `mon-tipe` |
+   | **Public** ou **Private** | **Private** |
+
+3. Appuyez sur **Begin import** et patientez : GitHub vous envoie un e-mail quand la copie est terminée.
+4. **Vérifiez** : ouvrez votre dépôt. La mention **Private** doit apparaître à côté de son nom.
+
+> [!CAUTION]
+> N'utilisez pas le bouton **Fork** de GitHub : la copie serait publique, et votre TIPE visible par tout le monde.
+
+Aide de GitHub : [Importer un dépôt](https://docs.github.com/fr/migrations/importing-source-code/using-github-importer/importing-a-repository-with-github-importer).
+
+### Étape 3 : connecter GitHub à Claude
+
+Il y a **deux autorisations** à donner : la première dit à Claude qui vous êtes sur GitHub, la seconde lui ouvre votre dépôt privé. Sans la seconde, votre dépôt n'apparaîtra pas dans Claude.
+
+**A. Relier les deux comptes**
+
+1. Ouvrez [claude.ai/code](https://claude.ai/code) et connectez-vous avec votre compte Claude.
+2. Quand Claude propose de connecter GitHub, acceptez. S'il ne propose rien, ouvrez [claude.ai/connect-github](https://claude.ai/connect-github).
+3. Sur la page de GitHub qui s'ouvre, connectez-vous si besoin, puis appuyez sur le bouton vert **Authorize**.
+
+**B. Donner accès à votre dépôt privé**
+
+1. Si GitHub n'enchaîne pas tout seul, ouvrez la page d'installation de l'application Claude : [github.com/apps/claude/installations/new](https://github.com/apps/claude/installations/new).
+2. Si GitHub demande où l'installer, choisissez votre compte.
+3. Choisissez **Only select repositories**, ouvrez la liste **Select repositories** et cochez votre dépôt (`mon-tipe`).
+4. Appuyez sur le bouton vert **Install** (ou **Install & Authorize**).
+
+<img src="app/capture_github_acces.png" width="380" alt="Page d'installation d'une application GitHub : l'option Only select repositories et le bouton Install sont encadrés">
+
+*Exemple tiré de l'aide de GitHub, avec une autre application : le nom et les autorisations demandées seront ceux de Claude.*
+
+> [!NOTE]
+> Avec **Only select repositories**, Claude n'a accès qu'à votre dépôt TIPE, pas à vos autres dépôts privés. Vous pourrez changer ce choix ou retirer l'accès plus tard : [aide de GitHub](https://docs.github.com/fr/apps/using-github-apps/reviewing-and-modifying-installed-github-apps).
+
+### Étape 4 : ouvrir votre dépôt dans Claude
+
+1. Ouvrez l'onglet **Code** : sur [claude.ai/code](https://claude.ai/code), ou dans l'application Claude ([iPad et iPhone](https://apps.apple.com/app/claude-by-anthropic/id6473753684), [Android](https://play.google.com/store/apps/details?id=com.anthropic.claude)). Si les onglets n'ont pas de nom, c'est le carré avec `< >`.
+2. Commencez une nouvelle séance.
+3. Près de la zone de message, ouvrez le **sélecteur de dépôt** (**Repo** ou **Select repo**).
+4. Cherchez `mon-tipe` et sélectionnez-le. Laissez les autres réglages tels quels.
+
+**Votre dépôt n'est pas dans la liste ?** Voir [En cas de problème](#en-cas-de-problème).
+
+Guides officiels de Claude, en français : [premiers pas dans le navigateur](https://code.claude.com/docs/fr/web-quickstart) et [sur mobile](https://code.claude.com/docs/fr/mobile).
+
+### Étape 5 : envoyer le premier message
+
+Votre dépôt sélectionné, copiez ce message (bouton de copie en haut à droite du cadre), collez-le et envoyez-le :
 
 ```text
 Prépare ce dépôt pour mon TIPE. Je travaille depuis une tablette, sans ordinateur :
@@ -172,8 +267,7 @@ Prépare ce dépôt pour mon TIPE. Je travaille depuis une tablette, sans ordina
 5. Committe, pousse et fusionne dans main, puis présente-moi en quelques lignes simples ce que tu peux faire pour moi.
 ```
 
-> [!CAUTION]
-> N'utilisez pas le bouton **Fork** de GitHub : la copie serait publique, et votre TIPE visible par tout le monde.
+C'est terminé : votre dossier est prêt. Pour savoir quoi demander ensuite, voir [Travailler avec Claude](#2-travailler-avec-claude).
 
 ### Au quotidien
 Claude travaille sur un ordinateur provisoire, effacé après une période d'inactivité. **Votre travail est dans le dépôt GitHub, pas dans la conversation** : chaque nouvelle séance repart du dépôt, et Claude y relit où vous en êtes.
@@ -183,12 +277,28 @@ Claude travaille sur un ordinateur provisoire, effacé après une période d'ina
 - **Une seule séance à la fois** : deux séances en parallèle peuvent se contredire.
 - **Avant de partir**, demandez : « Est-ce que tout est enregistré dans main ? »
 - **Pour déposer sur SCEI** : « Donne-moi ma MCOT rubrique par rubrique, à copier » ou « Prépare le PDF final de ma présentation » (gardé dans `rendus/`).
-- **Photos d'expérience** : envoyez-les dans la conversation. Si Claude ne peut pas les enregistrer, ajoutez-les depuis le site GitHub (**Add file > Upload files**).
+- **Pour recevoir les nouveautés du modèle** : « Mets à jour mon dossier TIPE. »
 
 > [!TIP]
 > **Pendant une manip**, dites « Guide-moi étape par étape pour l'expérience 1 » : Claude donne les étapes une par une et note les mesures que vous lui dictez.
->
-> Si vous avez parfois un ordinateur, vous pouvez y cloner votre dépôt pour utiliser l'interface. Ne travaillez qu'à un endroit à la fois.
+
+**Photos d'expérience** : envoyez-les dans la conversation. Si Claude ne peut pas les enregistrer, ajoutez-les vous-même : sur la page de votre dépôt, **Add file**, puis **Upload files**, choisissez les photos et validez avec **Commit changes**. Dites ensuite à Claude que vous les avez ajoutées ([aide de GitHub](https://docs.github.com/fr/repositories/working-with-files/managing-files/adding-a-file-to-a-repository)).
+
+<img src="app/capture_github_photos.png" width="460" alt="Page d'un dépôt GitHub : le bouton Add file, puis Upload files">
+
+Si vous avez parfois un ordinateur, vous pouvez y cloner votre dépôt pour utiliser l'interface (demandez à Claude de vous guider). Ne travaillez qu'à un endroit à la fois.
+
+### En cas de problème
+
+| Problème | Solution |
+|---|---|
+| Mon dépôt n'apparaît pas dans Claude | L'application Claude n'y a pas accès : refaites l'[étape 3, partie B](#étape-3--connecter-github-à-claude), puis rechargez la page. |
+| L'application est installée, mais Claude demande encore de connecter GitHub | Il manque la partie A : ouvrez [claude.ai/connect-github](https://claude.ai/connect-github). |
+| Je ne vois pas l'onglet **Code** | Vérifiez que votre abonnement est payant et que vous êtes connecté avec le bon compte Claude. |
+| Mon dépôt est public | Sur sa page : **Settings**, puis tout en bas **Change visibility** ([aide de GitHub](https://docs.github.com/fr/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility)). Si vous aviez utilisé **Fork**, refaites plutôt l'étape 2. |
+| Claude ne retrouve pas mon travail | Vérifiez que le bon dépôt est sélectionné, puis demandez : « Reste-t-il du travail d'une ancienne séance qui n'est pas dans main ? » |
+
+Pour tout autre blocage, envoyez à Claude une capture d'écran et demandez-lui quoi faire : cela marche aussi dans une conversation normale, avant même que GitHub soit connecté.
 
 ---
 
@@ -229,3 +339,5 @@ Les résumés de consignes et les statistiques ne remplacent pas les textes offi
 
 ## Licence
 MIT (voir `LICENSE`). Elle couvre le code, les consignes et les gabarits de ce dossier. Les programmes officiels reproduits dans `.claude/skills/programme-*/programme/` proviennent du Bulletin officiel et restent soumis aux conditions de leurs auteurs.
+
+Les captures `app/capture_github_*.png` viennent de la [documentation de GitHub](https://github.com/github/docs), sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) ; elles ont été recadrées et annotées.

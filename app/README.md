@@ -20,6 +20,7 @@ Point d'entrée de toute modification de l'interface : lis cette carte, puis **u
 | `js/13_render.js` | Orchestration du rendu | `refreshDerived`, `renderGroup`, `renderAll`, `bindGlobal` | boutons globaux |
 | `js/14_tutorial_boot.js` | Tutoriel + démarrage | `TUTORIAL_STEPS`, `openQuickTutorial`, `boot()` (appelé en dernière ligne) | — |
 | `capture_experiences.png` | Capture de l'onglet Expériences affichée dans le `README.md` de la racine (exemple fictif) ; à refaire si l'onglet change nettement | — | — |
+| `capture_github_importer.png`, `capture_github_acces.png`, `capture_github_photos.png` | Captures de la section « Depuis une tablette » du `README.md` de la racine, tirées de la documentation de GitHub (CC BY 4.0), recadrées et annotées ; à refaire si GitHub change ses écrans | — | — |
 | `export_tex.py` | Exports `mcot.tex` / `dot.tex` sans ouvrir l'interface (agent, session cloud) : charge `index.html` en headless et appelle `buildMcotTex`, `buildDotTex`, `sceiValidation`, `dotValidation` ; à relancer si l'une d'elles ou `mountWorkspace` change | `run_interface`, option `--init` | — |
 | `tests/smoke.py`, `tests/smoke.js` | Test headless (voir « Tester ») ; jamais chargés par `index.html` | `fakeDir` (dossier simulé), `waitFor` | — |
 
